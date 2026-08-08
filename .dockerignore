@@ -1,0 +1,11 @@
+target
+.idea
+*.iml
+HELP.md
+.git
+.env
+.stockflow
+stockflow.properties
+application-secrets.yml
+work
+outputs

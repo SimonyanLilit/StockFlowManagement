@@ -1,0 +1,15 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"><body>
+<section th:fragment="overview" id="overviewPage" class="workspace-page">
+  <header><div><span class="eyebrow" th:text="#{ui.overview.eyebrow}">STOCKFLOW OVERVIEW</span><h1 id="welcomeTitle" th:text="#{ui.overview.welcome}">Good to see you</h1><p th:text="#{ui.overview.description}">Here is what is happening across your operation.</p></div><span class="session-ok"><i></i> <th:block th:text="#{ui.overview.secure}">Signed in securely</th:block></span></header>
+  <div class="stats">
+    <article><span th:text="#{ui.overview.products}">Total products</span><strong id="overviewProducts">0</strong><small th:text="#{ui.overview.catalog}">Active catalog</small></article>
+    <article><span th:text="#{ui.warehouses}">Warehouses</span><strong id="overviewWarehouses">0</strong><small th:text="#{ui.overview.locations}">Stock locations</small></article>
+    <article><span th:text="#{ui.overview.low}">Low stock</span><strong id="overviewLowStock">0</strong><small th:text="#{ui.overview.reorder}">At or below reorder level</small></article>
+  </div>
+  <div class="overview-grid">
+    <section class="table-card"><div class="table-head"><div><h2 th:text="#{ui.overview.activity}">Recent inventory activity</h2><p th:text="#{ui.overview.activity.empty}">Stock movements will appear here</p></div></div><div class="empty-state"><b>□</b><h2 th:text="#{ui.overview.workspace}">Your inventory workspace</h2><p th:text="#{ui.overview.workspace.help}">Use Inventory to manage products and record stock movements.</p></div></section>
+    <section class="quick-card"><span class="eyebrow" th:text="#{ui.quick.eyebrow}">QUICK START</span><h2 th:text="#{ui.quick.heading}">Build your workspace</h2><p th:text="#{ui.quick.description}">Your secure account and inventory foundation are ready.</p><ul><li class="done" th:text="#{ui.quick.auth}">Authentication configured</li><li class="done" th:text="#{ui.quick.products}">Products and warehouses</li><li th:text="#{ui.quick.orders}">Orders and suppliers</li></ul></section>
+  </div>
+</section>
+</body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"><body>
+<aside th:fragment="sidebar" class="sidebar">
+  <a class="brand" th:href="@{/app.html}"><span class="brand-mark">S</span> StockFlow</a>
+  <div th:replace="~{fragments/common/language-selector :: selector('language-picker sidebar-language')}"></div>
+  <nav th:attr="aria-label=#{ui.navigation.primary}">
+    <button class="active" data-view="overview">▦ <span th:text="#{ui.nav.overview}">Overview</span></button>
+    <button data-view="inventory">□ <span th:text="#{ui.nav.inventory}">Inventory</span></button>
+    <button data-view="orders">≡ <span th:text="#{ui.nav.orders}">Orders</span></button>
+    <button data-view="suppliers">◇ <span th:text="#{ui.nav.suppliers}">Suppliers</span></button>
+    <button data-view="account">⚿ <span th:text="#{ui.nav.security}">My security</span></button>
+    <button data-view="users" class="admin-only">☺ <span th:text="#{ui.nav.users}">Users &amp; roles</span></button>
+    <button data-view="access" class="admin-only">⌘ <span th:text="#{ui.nav.access}">Access rules</span></button>
+    <button data-view="audit" class="admin-only">↻ <span th:text="#{ui.nav.audit}">Data audit</span></button>
+  </nav>
+  <div class="aside-bottom"><div class="avatar" id="avatar">SA</div><div><strong id="sideName"></strong><small id="sideRole"></small></div><button id="logoutBtn" th:title="#{ui.signout}">↗</button></div>
+</aside>
+</body></html>

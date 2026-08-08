@@ -1,0 +1,8 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer th:fragment="footer" class="site-footer">
+  <small>&copy; <span th:text="${#dates.year(#dates.createNow())}">2026</span> StockFlow</small>
+</footer>
+</body>
+</html>

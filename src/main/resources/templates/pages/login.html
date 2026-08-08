@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common/head :: head(#{ui.login.title}, '/css/login-entry.css')}"></head>
+<body class="login-page">
+  <div class="grain"></div>
+  <main class="login-shell">
+    <div th:replace="~{fragments/common/language-selector :: selector('language-picker')}"></div>
+    <section class="brand-panel" th:attr="aria-label=#{ui.login.introduction}">
+      <a class="brand" th:href="@{/}"><span class="brand-mark">S</span> StockFlow</a>
+      <div class="hero-copy">
+        <span class="eyebrow" th:text="#{ui.login.eyebrow}">SECURE INVENTORY OPERATIONS</span>
+        <h1><span th:text="#{ui.login.stock}">Your stock.</span><br><em th:text="#{ui.login.control}">Under control.</em></h1>
+        <p th:text="#{ui.login.hero}">One secure workspace for inventory, orders and every movement in between.</p>
+      </div>
+      <div class="trust-row"><span><i></i> <th:block th:text="#{ui.login.jwt}">JWT protected</th:block></span><span th:text="#{ui.login.audited}">Audited access</span></div>
+    </section>
+
+    <section class="form-panel">
+      <form id="loginForm" class="login-card" novalidate>
+        <div class="mobile-brand"><span class="brand-mark">S</span> StockFlow</div>
+        <span class="eyebrow" th:text="#{ui.login.welcome}">WELCOME BACK</span>
+        <h2 th:text="#{ui.login.heading}">Sign in to your account</h2>
+        <p class="subtext" th:text="#{ui.login.instructions}">Enter your credentials to continue to StockFlow.</p>
+        <div id="loginAlert" class="alert" role="alert" aria-live="polite"></div>
+        <label for="email" th:text="#{ui.email}">Email address</label>
+        <div class="input-wrap"><span>@</span><input id="email" type="email" autocomplete="username" placeholder="you@company.com" required></div>
+        <div class="label-row"><label for="password" th:text="#{ui.password}">Password</label><button type="button" class="text-btn" id="forgotBtn" th:text="#{ui.login.forgot}">Forgot password?</button></div>
+        <div class="input-wrap"><span>⌁</span><input id="password" type="password" autocomplete="current-password" th:placeholder="#{ui.password.placeholder}" required><button type="button" id="togglePassword" class="eye" th:attr="aria-label=#{ui.password.show}" th:text="#{ui.password.show}">Show</button></div>
+        <label class="check"><input id="remember" type="checkbox"> <span th:text="#{ui.login.remember}">Keep me signed in on this device</span></label>
+        <button id="loginBtn" class="primary" type="submit"><span th:text="#{ui.login.submit}">Sign in securely</span><b>→</b></button>
+        <div class="security-note"><span>✓</span><p><strong th:text="#{ui.login.protected}">Your connection is protected</strong><br><span th:text="#{ui.login.api.note}">Credentials are sent only to the StockFlow API.</span></p></div>
+      </form>
+    </section>
+  </main>
+
+  <div id="forgotModal" class="password-modal" hidden>
+    <div class="password-card">
+      <button type="button" id="closeForgot" class="password-close" th:attr="aria-label=#{ui.close}">×</button>
+      <span class="eyebrow" th:text="#{ui.recovery.eyebrow}">ACCOUNT RECOVERY</span>
+      <h2 th:text="#{ui.recovery.heading}">Reset your password</h2>
+      <p class="subtext" th:text="#{ui.recovery.instructions}">Request a six-digit code, then enter it with your new password.</p>
+      <div id="forgotAlert" class="alert" role="alert" aria-live="polite"></div>
+      <form id="forgotRequestForm">
+        <label><span th:text="#{ui.email}">Email address</span><input id="forgotEmail" type="email" required maxlength="255"></label>
+        <button class="primary" type="submit" th:text="#{ui.recovery.send}">Send verification code</button>
+      </form>
+      <form id="forgotConfirmForm" hidden>
+        <label><span th:text="#{ui.verification.code}">Verification code</span><input id="forgotCode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label>
+        <label><span th:text="#{ui.password.new}">New password</span><input id="forgotNewPassword" type="password" minlength="12" maxlength="128" required></label>
+        <button class="primary" type="submit" th:text="#{ui.password.reset}">Reset password</button>
+        <button id="resendForgotCode" class="text-btn password-resend" type="button" th:text="#{ui.code.resend}">Send another code</button>
+      </form>
+    </div>
+  </div>
+
+  <div th:replace="~{fragments/common/footer :: footer}"></div>
+  <th:block th:replace="~{fragments/common/scripts :: login}"></th:block>
+</body>
+</html>

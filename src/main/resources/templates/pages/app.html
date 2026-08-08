@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common/head :: head(#{ui.workspace.title}, '/css/app-entry.css')}"></head>
+<body class="app-page-body">
+  <div class="grain"></div>
+  <main class="dashboard">
+    <aside th:replace="~{fragments/app/sidebar :: sidebar}"></aside>
+    <div class="content">
+      <section th:replace="~{fragments/app/overview :: overview}"></section>
+      <section th:replace="~{fragments/app/inventory :: inventory}"></section>
+      <th:block th:replace="~{fragments/app/purchasing :: purchasing}"></th:block>
+      <th:block th:replace="~{fragments/app/administration :: administration}"></th:block>
+      <section th:replace="~{fragments/app/account :: account}"></section>
+    </div>
+  </main>
+
+  <div th:replace="~{fragments/modals/inventory :: inventory}"></div>
+  <th:block th:replace="~{fragments/modals/administration :: administration}"></th:block>
+  <th:block th:replace="~{fragments/modals/purchasing :: purchasing}"></th:block>
+  <div th:replace="~{fragments/common/footer :: footer}"></div>
+  <th:block th:replace="~{fragments/common/scripts :: workspace}"></th:block>
+</body>
+</html>

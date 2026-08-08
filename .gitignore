@@ -1,0 +1,9 @@
+.env
+.stockflow/
+stockflow.properties
+application-secrets.yml
+.idea/
+*.iml
+target/
+work/
+outputs/

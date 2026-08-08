@@ -1,0 +1,54 @@
+(function ($, StockFlow) {
+  'use strict';
+
+  var session = StockFlow.restoreSession();
+  if (!session) { window.location.replace('/'); return; }
+
+  function renderIdentity(user) {
+    $('#sideName').text(user.firstName + ' ' + user.lastName);
+    var roleLabels = { ADMIN: 'Administrator', MANAGER: 'Manager', WAREHOUSE_EMPLOYEE: 'Warehouse employee', VIEWER: 'Viewer' };
+    $('#sideRole').text(user.roles.map(function (role) { return StockFlow.t(roleLabels[role] || role); }).join(' · '));
+    $('#avatar').text((user.firstName[0] + user.lastName[0]).toUpperCase());
+    $('#welcomeTitle').text(StockFlow.t('Good to see you') + ', ' + user.firstName);
+    $('.admin-only').toggle(user.roles.indexOf('ADMIN') >= 0);
+  }
+
+  function showPage(name) {
+    $('.workspace-page').prop('hidden', true).hide();
+    $('nav button').removeClass('active');
+    $('nav button[data-view="' + name + '"]').addClass('active');
+    if (name === 'overview') { $('#overviewPage').prop('hidden', false).show(); StockFlow.Inventory.loadSummary(); return; }
+    if (name === 'inventory') { $('#inventoryPage').prop('hidden', false).show(); StockFlow.Inventory.load(); return; }
+    if (name === 'orders') { $('#ordersPage').prop('hidden', false).show(); StockFlow.Purchasing.loadOrders(); return; }
+    if (name === 'suppliers') { $('#suppliersPage').prop('hidden', false).show(); StockFlow.Purchasing.loadSuppliers(); return; }
+    if (name === 'users') { $('#usersPage').prop('hidden', false).show(); StockFlow.Users.load(); return; }
+    if (name === 'access') { $('#accessPage').prop('hidden', false).show(); StockFlow.AccessRules.load(); return; }
+    if (name === 'audit') { $('#auditPage').prop('hidden', false).show(); StockFlow.Audit.load(); return; }
+    if (name === 'account') { $('#accountPage').prop('hidden', false).show(); StockFlow.Account.show(); return; }
+    var copy = {
+      orders: ['Orders', 'Track purchasing and sales orders.', 'No orders have been created'],
+      suppliers: ['Suppliers', 'Manage vendors and supply relationships.', 'No suppliers have been added']
+    }[name];
+    $('#placeholderTitle').text(copy[0]); $('#placeholderText').text(copy[1]); $('#placeholderEmpty').text(copy[2]);
+    $('#placeholderPage').prop('hidden', false).show();
+  }
+
+  function verifySession() {
+    StockFlow.api('/auth/me').done(function (user) {
+      session.user = user;
+      StockFlow.saveSession(session, window.localStorage.getItem('stockflow.session') !== null);
+      renderIdentity(user);
+    }).fail(function (xhr) {
+      if (xhr.status !== 401) return;
+      StockFlow.refresh().done(function () { window.location.reload(); }).fail(function () { StockFlow.signOut(false); });
+    });
+  }
+
+  renderIdentity(session.user);
+  StockFlow.Inventory.init(); StockFlow.Users.init(); StockFlow.Audit.init(); StockFlow.Account.init(); StockFlow.AccessRules.init(); StockFlow.Purchasing.init();
+  $('nav button[data-view]').on('click', function () { showPage($(this).data('view')); });
+  $('#logoutBtn').on('click', function () { StockFlow.signOut(true); });
+  $('.modal-close').on('click', function () { $(this).closest('.modal').prop('hidden', true); $('.modal .alert').removeClass('error').empty(); });
+  showPage('overview');
+  verifySession();
+})(jQuery, window.StockFlow);

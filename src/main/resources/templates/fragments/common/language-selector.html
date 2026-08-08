@@ -1,0 +1,13 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<label th:fragment="selector(cssClass)" th:class="${cssClass}">
+  <span th:text="#{ui.language}">Language</span>
+  <select data-language th:attr="aria-label=#{ui.language}">
+    <option value="en">English</option>
+    <option value="hy">Հայերեն</option>
+    <option value="ru">Русский</option>
+  </select>
+</label>
+</body>
+</html>

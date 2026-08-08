@@ -1,0 +1,8 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"><body>
+<section th:fragment="inventory" id="inventoryPage" class="workspace-page" hidden>
+  <header><div><span class="eyebrow" th:text="#{ui.operations}">OPERATIONS</span><h1 th:text="#{ui.nav.inventory}">Inventory</h1><p th:text="#{ui.inventory.description}">Products and current stock across all warehouses.</p></div><button id="addProductBtn" class="primary compact" th:text="#{ui.product.add.button}">+ Add product</button></header>
+  <div class="toolbar"><input id="productSearch" type="search" th:placeholder="#{ui.product.search.placeholder}"><button id="searchProducts" class="secondary" th:text="#{ui.search}">Search</button></div>
+  <section class="table-card"><div class="table-scroll"><table><thead><tr><th th:text="#{ui.product}">Product</th><th th:text="#{ui.sku}">SKU</th><th th:text="#{ui.category}">Category</th><th th:text="#{ui.quantity}">Quantity</th><th th:text="#{ui.reorder.level}">Reorder level</th><th th:text="#{ui.status}">Status</th><th></th></tr></thead><tbody id="productRows"></tbody></table></div><div id="productEmpty" class="empty-state" hidden><b>□</b><h2 th:text="#{ui.product.empty}">No products found</h2><p th:text="#{ui.product.empty.help}">Add your first product or change the search query.</p></div><div class="pager"><button id="prevProducts" class="secondary" th:text="#{ui.previous}">Previous</button><span id="productPageInfo"></span><button id="nextProducts" class="secondary" th:text="#{ui.next}">Next</button></div></section>
+</section>
+</body></html>
