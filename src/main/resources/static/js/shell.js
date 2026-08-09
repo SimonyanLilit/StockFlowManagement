@@ -6,7 +6,7 @@
 
   function renderIdentity(user) {
     $('#sideName').text(user.firstName + ' ' + user.lastName);
-    var roleLabels = { ADMIN: 'Administrator', MANAGER: 'Manager', WAREHOUSE_EMPLOYEE: 'Warehouse employee', VIEWER: 'Viewer' };
+    var roleLabels = { ADMIN: 'Administrator', MANAGER: 'Manager', WAREHOUSE_EMPLOYEE: 'Warehouse employee', SALES_EMPLOYEE: 'Sales employee', VIEWER: 'Viewer' };
     $('#sideRole').text(user.roles.map(function (role) { return StockFlow.t(roleLabels[role] || role); }).join(' · '));
     $('#avatar').text((user.firstName[0] + user.lastName[0]).toUpperCase());
     $('#welcomeTitle').text(StockFlow.t('Good to see you') + ', ' + user.firstName);
@@ -21,6 +21,8 @@
     if (name === 'inventory') { $('#inventoryPage').prop('hidden', false).show(); StockFlow.Inventory.load(); return; }
     if (name === 'orders') { $('#ordersPage').prop('hidden', false).show(); StockFlow.Purchasing.loadOrders(); return; }
     if (name === 'suppliers') { $('#suppliersPage').prop('hidden', false).show(); StockFlow.Purchasing.loadSuppliers(); return; }
+    if (name === 'sales-orders') { $('#salesOrdersPage').prop('hidden', false).show(); StockFlow.Sales.loadOrders(); return; }
+    if (name === 'customers') { $('#customersPage').prop('hidden', false).show(); StockFlow.Sales.loadCustomers(); return; }
     if (name === 'users') { $('#usersPage').prop('hidden', false).show(); StockFlow.Users.load(); return; }
     if (name === 'access') { $('#accessPage').prop('hidden', false).show(); StockFlow.AccessRules.load(); return; }
     if (name === 'audit') { $('#auditPage').prop('hidden', false).show(); StockFlow.Audit.load(); return; }
@@ -45,7 +47,7 @@
   }
 
   renderIdentity(session.user);
-  StockFlow.Inventory.init(); StockFlow.Users.init(); StockFlow.Audit.init(); StockFlow.Account.init(); StockFlow.AccessRules.init(); StockFlow.Purchasing.init();
+  StockFlow.Inventory.init(); StockFlow.Users.init(); StockFlow.Audit.init(); StockFlow.Account.init(); StockFlow.AccessRules.init(); StockFlow.Purchasing.init(); StockFlow.Sales.init();
   $('nav button[data-view]').on('click', function () { showPage($(this).data('view')); });
   $('#logoutBtn').on('click', function () { StockFlow.signOut(true); });
   $('.modal-close').on('click', function () { $(this).closest('.modal').prop('hidden', true); $('.modal .alert').removeClass('error').empty(); });
