@@ -2,76 +2,106 @@ package com.stockflow.controller;
 
 import com.stockflow.dto.request.*;
 import com.stockflow.dto.response.*;
+import com.stockflow.service.CategoryService;
 import com.stockflow.service.InventoryService;
+import com.stockflow.service.ProductService;
+import com.stockflow.service.WarehouseService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
+/** Exposes HTTP endpoints for inventory operations. */
 @RestController
 @RequestMapping("/api/v1/inventory")
+@Tag(name = "Inventory")
+@SecurityRequirement(name = "bearerAuth")
 public class InventoryController {
-    private final InventoryService service;
+  private final ProductService products;
+  private final InventoryService inventory;
+  private final CategoryService categories;
+  private final WarehouseService warehouses;
 
-    public InventoryController(InventoryService service) {
-        this.service = service;
-    }
+  public InventoryController(
+      ProductService products,
+      InventoryService inventory,
+      CategoryService categories,
+      WarehouseService warehouses) {
+    this.products = products;
+    this.inventory = inventory;
+    this.categories = categories;
+    this.warehouses = warehouses;
+  }
 
-    @GetMapping("/products")
-    public Page<ProductResponse> products(@RequestParam(required = false) String q, @RequestParam(defaultValue = "0") int page, @RequestParam(defaultValue = "20") int size) {
-        return service.products(q, page, size);
-    }
+  /** Returns a filtered, paginated product list. */
+  @GetMapping("/products")
+  public Page<ProductResponse> products(
+      @RequestParam(required = false) String q,
+      @RequestParam(defaultValue = "0") int page,
+      @RequestParam(defaultValue = "20") int size) {
+    return products.products(q, page, size);
+  }
 
-    @GetMapping("/summary")
-    public InventorySummaryResponse summary() {
-        return service.summary();
-    }
+  /** Returns the current inventory summary metrics. */
+  @GetMapping("/summary")
+  public InventorySummaryResponse summary() {
+    return inventory.summary();
+  }
 
-    @PostMapping("/products")
-    @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
-    public ProductResponse create(@Valid @RequestBody ProductRequest r) {
-        return service.create(r);
-    }
+  /** Creates a new record after validation. */
+  @PostMapping("/products")
+  @ResponseStatus(HttpStatus.CREATED)
+  @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+  public ProductResponse create(@Valid @RequestBody ProductRequest r) {
+    return products.create(r);
+  }
 
-    @PutMapping("/products/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
-    public ProductResponse update(@PathVariable Long id, @Valid @RequestBody ProductRequest r) {
-        return service.update(id, r);
-    }
+  /** Updates the identified record after validation. */
+  @PutMapping("/products/{id}")
+  @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+  public ProductResponse update(@PathVariable Long id, @Valid @RequestBody ProductRequest r) {
+    return products.update(id, r);
+  }
 
-    @PostMapping("/movements")
-    @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAnyRole('ADMIN','MANAGER','WAREHOUSE_EMPLOYEE')")
-    public StockMovementResponse move(@Valid @RequestBody StockMovementRequest r, JwtAuthenticationToken auth) {
-        return service.move(r, Long.parseLong(auth.getName()));
-    }
+  /** Applies a validated stock movement and records its immutable history entry. */
+  @PostMapping("/movements")
+  @ResponseStatus(HttpStatus.CREATED)
+  @PreAuthorize("hasAnyRole('ADMIN','MANAGER','WAREHOUSE_EMPLOYEE')")
+  public StockMovementResponse move(
+      @Valid @RequestBody StockMovementRequest r, JwtAuthenticationToken auth) {
+    return inventory.move(r, Long.parseLong(auth.getName()));
+  }
 
-    @GetMapping("/categories")
-    public List<LookupResponse> categories() {
-        return service.categories();
-    }
+  /** Returns the available product categories. */
+  @GetMapping("/categories")
+  public List<LookupResponse> categories() {
+    return categories.categories();
+  }
 
-    @PostMapping("/categories")
-    @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
-    public LookupResponse category(@Valid @RequestBody CategoryRequest r) {
-        return service.createCategory(r);
-    }
+  /** Performs the category operation. */
+  @PostMapping("/categories")
+  @ResponseStatus(HttpStatus.CREATED)
+  @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+  public LookupResponse category(@Valid @RequestBody CategoryRequest r) {
+    return categories.create(r);
+  }
 
-    @GetMapping("/warehouses")
-    public List<LookupResponse> warehouses() {
-        return service.warehouses();
-    }
+  /** Returns active warehouse lookup values. */
+  @GetMapping("/warehouses")
+  public List<LookupResponse> warehouses() {
+    return warehouses.warehouses();
+  }
 
-    @PostMapping("/warehouses")
-    @ResponseStatus(HttpStatus.CREATED)
-    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
-    public LookupResponse warehouse(@Valid @RequestBody WarehouseRequest r) {
-        return service.createWarehouse(r);
-    }
+  /** Performs the warehouse operation. */
+  @PostMapping("/warehouses")
+  @ResponseStatus(HttpStatus.CREATED)
+  @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+  public LookupResponse warehouse(@Valid @RequestBody WarehouseRequest r) {
+    return warehouses.create(r);
+  }
 }

@@ -1,62 +1,67 @@
 package com.stockflow.entity;
 
 import jakarta.persistence.*;
-import org.hibernate.envers.Audited;
-
 import java.math.BigDecimal;
 import java.time.Instant;
+import org.hibernate.envers.Audited;
 
+/** Represents the persisted stock level domain model. */
 @Entity
-@Table(name = "stock_levels", uniqueConstraints = @UniqueConstraint(columnNames = {"product_id", "warehouse_id"}))
+@Table(
+    name = "stock_levels",
+    uniqueConstraints = @UniqueConstraint(columnNames = {"product_id", "warehouse_id"}))
 @Audited
 public class StockLevel {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "product_id")
-    private Product product;
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "warehouse_id")
-    private Warehouse warehouse;
-    @Column(nullable = false, precision = 19, scale = 3)
-    private BigDecimal quantity = BigDecimal.ZERO;
-    @Column(name = "updated_at", nullable = false)
-    private Instant updatedAt;
-    @Version
-    private long version;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    protected StockLevel() {
-    }
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "product_id")
+  private Product product;
 
-    public StockLevel(Product p, Warehouse w) {
-        product = p;
-        warehouse = w;
-    }
+  @ManyToOne(fetch = FetchType.LAZY, optional = false)
+  @JoinColumn(name = "warehouse_id")
+  private Warehouse warehouse;
 
-    @PrePersist
-    @PreUpdate
-    void touch() {
-        updatedAt = Instant.now();
-    }
+  @Column(nullable = false, precision = 19, scale = 3)
+  private BigDecimal quantity = BigDecimal.ZERO;
 
-    public void setQuantity(BigDecimal value) {
-        quantity = value;
-    }
+  @Column(name = "updated_at", nullable = false)
+  private Instant updatedAt;
 
-    public Long getId() {
-        return id;
-    }
+  @Version private long version;
 
-    public Product getProduct() {
-        return product;
-    }
+  protected StockLevel() {}
 
-    public Warehouse getWarehouse() {
-        return warehouse;
-    }
+  public StockLevel(Product p, Warehouse w) {
+    product = p;
+    warehouse = w;
+  }
 
-    public BigDecimal getQuantity() {
-        return quantity;
-    }
+  @PrePersist
+  @PreUpdate
+  void touch() {
+    updatedAt = Instant.now();
+  }
+
+  public void setQuantity(BigDecimal value) {
+    quantity = value;
+  }
+
+  public Long getId() {
+    return id;
+  }
+
+  public Product getProduct() {
+    return product;
+  }
+
+  public Warehouse getWarehouse() {
+    return warehouse;
+  }
+
+  public BigDecimal getQuantity() {
+    return quantity;
+  }
 }

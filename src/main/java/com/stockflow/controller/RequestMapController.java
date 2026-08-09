@@ -3,20 +3,51 @@ package com.stockflow.controller;
 import com.stockflow.dto.request.RequestMapRequest;
 import com.stockflow.dto.response.RequestMapResponse;
 import com.stockflow.service.RequestMapService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
-import java.util.List;
 
+/** Exposes HTTP endpoints for request map operations. */
 @RestController
 @RequestMapping("/api/v1/admin/access-rules")
 @PreAuthorize("hasRole('ADMIN')")
+@Tag(name = "Administration")
+@SecurityRequirement(name = "bearerAuth")
 public class RequestMapController {
-    private final RequestMapService service;
-    public RequestMapController(RequestMapService service) { this.service = service; }
-    @GetMapping public List<RequestMapResponse> list() { return service.list(); }
-    @PostMapping @ResponseStatus(HttpStatus.CREATED) public RequestMapResponse create(@Valid @RequestBody RequestMapRequest request) { return service.create(request); }
-    @PutMapping("/{id}") public RequestMapResponse update(@PathVariable Long id, @Valid @RequestBody RequestMapRequest request) { return service.update(id, request); }
-    @DeleteMapping("/{id}") @ResponseStatus(HttpStatus.NO_CONTENT) public void delete(@PathVariable Long id) { service.delete(id); }
+  private final RequestMapService service;
+
+  public RequestMapController(RequestMapService service) {
+    this.service = service;
+  }
+
+  /** Returns the requested records. */
+  @GetMapping
+  public List<RequestMapResponse> list() {
+    return service.list();
+  }
+
+  /** Creates a new record after validation. */
+  @PostMapping
+  @ResponseStatus(HttpStatus.CREATED)
+  public RequestMapResponse create(@Valid @RequestBody RequestMapRequest request) {
+    return service.create(request);
+  }
+
+  /** Updates the identified record after validation. */
+  @PutMapping("/{id}")
+  public RequestMapResponse update(
+      @PathVariable Long id, @Valid @RequestBody RequestMapRequest request) {
+    return service.update(id, request);
+  }
+
+  /** Deletes the identified record after enforcing business safeguards. */
+  @DeleteMapping("/{id}")
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  public void delete(@PathVariable Long id) {
+    service.delete(id);
+  }
 }

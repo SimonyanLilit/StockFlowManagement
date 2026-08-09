@@ -1,17 +1,16 @@
 package com.stockflow.dto.request;
 
-import com.stockflow.entity.RoleName;
+import com.stockflow.domain.enums.RoleName;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Size;
-
 import java.util.Set;
 
+/** Carries validated input for admin create user operations. */
 public record AdminCreateUserRequest(
-        @NotBlank @Size(max = 100) String firstName,
-        @NotBlank @Size(max = 100) String lastName,
-        @NotBlank @Email @Size(max = 255) String email,
-        @NotBlank @Size(min = 12, max = 128) String password,
-        @NotEmpty Set<RoleName> roles
-) {}
+    @NotBlank @Size(max = 100) String firstName,
+    @NotBlank @Size(max = 100) String lastName,
+    @NotBlank @Email @Size(max = 255) String email,
+    @NotBlank @Size(min = 12, max = 128) String password,
+    @NotEmpty Set<RoleName> roles) {}

@@ -1,66 +1,71 @@
 package com.stockflow.entity;
 
 import jakarta.persistence.*;
+import java.time.Instant;
 import org.hibernate.envers.Audited;
 
-import java.time.Instant;
-
+/** Represents the persisted warehouse domain model. */
 @Entity
 @Table(name = "warehouses")
 @Audited
 public class Warehouse {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    @Column(nullable = false, unique = true, length = 30)
-    private String code;
-    @Column(nullable = false, length = 120)
-    private String name;
-    @Column(length = 255)
-    private String location;
-    @Column(nullable = false)
-    private boolean active = true;
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private Instant createdAt;
-    @Column(name = "updated_at", nullable = false)
-    private Instant updatedAt;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    protected Warehouse() {
-    }
+  @Column(nullable = false, unique = true, length = 30)
+  private String code;
 
-    public Warehouse(String code, String name, String location) {
-        this.code = code;
-        this.name = name;
-        this.location = location;
-    }
+  @Column(nullable = false, length = 120)
+  private String name;
 
-    @PrePersist
-    void create() {
-        createdAt = updatedAt = Instant.now();
-    }
+  @Column(length = 255)
+  private String location;
 
-    @PreUpdate
-    void updateTime() {
-        updatedAt = Instant.now();
-    }
+  @Column(nullable = false)
+  private boolean active = true;
 
-    public Long getId() {
-        return id;
-    }
+  @Column(name = "created_at", nullable = false, updatable = false)
+  private Instant createdAt;
 
-    public String getCode() {
-        return code;
-    }
+  @Column(name = "updated_at", nullable = false)
+  private Instant updatedAt;
 
-    public String getName() {
-        return name;
-    }
+  protected Warehouse() {}
 
-    public String getLocation() {
-        return location;
-    }
+  public Warehouse(String code, String name, String location) {
+    this.code = code;
+    this.name = name;
+    this.location = location;
+  }
 
-    public boolean isActive() {
-        return active;
-    }
+  @PrePersist
+  void create() {
+    createdAt = updatedAt = Instant.now();
+  }
+
+  @PreUpdate
+  void updateTime() {
+    updatedAt = Instant.now();
+  }
+
+  public Long getId() {
+    return id;
+  }
+
+  public String getCode() {
+    return code;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public String getLocation() {
+    return location;
+  }
+
+  public boolean isActive() {
+    return active;
+  }
 }

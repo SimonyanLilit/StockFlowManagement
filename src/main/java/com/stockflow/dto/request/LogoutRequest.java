@@ -2,5 +2,5 @@ package com.stockflow.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 
-public record LogoutRequest(@NotBlank String refreshToken) {
-}
+/** Carries validated input for logout operations. */
+public record LogoutRequest(@NotBlank String refreshToken) {}

@@ -1,11 +1,11 @@
 package com.stockflow.repository;
 
+import com.stockflow.domain.enums.RoleName;
 import com.stockflow.entity.Role;
-import com.stockflow.entity.RoleName;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.Optional;
-
+/** Provides persistence operations for role data. */
 public interface RoleRepository extends JpaRepository<Role, Long> {
-    Optional<Role> findByName(RoleName name);
+  Optional<Role> findByName(RoleName name);
 }

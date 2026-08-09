@@ -1,58 +1,62 @@
 package com.stockflow.entity;
 
 import jakarta.persistence.*;
+import java.time.Instant;
 import org.hibernate.envers.Audited;
 
-import java.time.Instant;
-
+/** Represents the persisted category domain model. */
 @Entity
 @Table(name = "categories")
 @Audited
 public class Category {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-    @Column(nullable = false, unique = true, length = 120)
-    private String name;
-    @Column(length = 500)
-    private String description;
-    @Column(name = "created_at", nullable = false, updatable = false)
-    private Instant createdAt;
-    @Column(name = "updated_at", nullable = false)
-    private Instant updatedAt;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    protected Category() {
-    }
+  @Column(nullable = false, unique = true, length = 120)
+  private String name;
 
-    public Category(String name, String description) {
-        this.name = name;
-        this.description = description;
-    }
+  @Column(length = 500)
+  private String description;
 
-    @PrePersist
-    void create() {
-        createdAt = updatedAt = Instant.now();
-    }
+  @Column(name = "created_at", nullable = false, updatable = false)
+  private Instant createdAt;
 
-    @PreUpdate
-    void updateTime() {
-        updatedAt = Instant.now();
-    }
+  @Column(name = "updated_at", nullable = false)
+  private Instant updatedAt;
 
-    public Long getId() {
-        return id;
-    }
+  protected Category() {}
 
-    public String getName() {
-        return name;
-    }
+  public Category(String name, String description) {
+    this.name = name;
+    this.description = description;
+  }
 
-    public String getDescription() {
-        return description;
-    }
+  @PrePersist
+  void create() {
+    createdAt = updatedAt = Instant.now();
+  }
 
-    public void update(String name, String description) {
-        this.name = name;
-        this.description = description;
-    }
+  @PreUpdate
+  void updateTime() {
+    updatedAt = Instant.now();
+  }
+
+  public Long getId() {
+    return id;
+  }
+
+  public String getName() {
+    return name;
+  }
+
+  public String getDescription() {
+    return description;
+  }
+
+  /** Updates the identified record after validation. */
+  public void update(String name, String description) {
+    this.name = name;
+    this.description = description;
+  }
 }
