@@ -5,5 +5,6 @@ application-secrets.yml
 .idea/
 *.iml
 target/
+.m2/
 work/
 outputs/

@@ -12,6 +12,8 @@ Thymeleaf page composition plus a CSS, JavaScript, and jQuery frontend.
 - Maven wrapper
 - Docker Compose
 - Public health endpoint at `GET /actuator/health`
+- Generated OpenAPI contract and Swagger UI
+- Stable machine-readable API error codes
 - JWT login and protected API endpoints
 - Rotating, revocable refresh tokens
 - BCrypt password hashing and role-based authorities
@@ -49,6 +51,8 @@ When the containers are healthy, open:
 
 - Health: http://localhost:8080/actuator/health
 - Application: http://localhost:8080
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- OpenAPI JSON: http://localhost:8080/v3/api-docs
 
 ## External configuration
 
@@ -117,6 +121,27 @@ curl -X POST http://localhost:8080/api/v1/auth/logout \
   -d '{"refreshToken":"<refresh-token>"}'
 ```
 
+## API error contract
+
+Error responses include a stable `code` for client logic and a localized
+`message` for display. Field-validation failures also include a
+`validationErrors` object keyed by request-field name.
+
+```json
+{
+  "timestamp": "2026-08-09T14:00:00Z",
+  "status": 409,
+  "error": "Conflict",
+  "code": "CUSTOMER_ALREADY_EXISTS",
+  "message": "Customer already exists",
+  "path": "/api/v1/sales/customers",
+  "validationErrors": {}
+}
+```
+
+The OpenAPI contract groups endpoints by business capability and declares the
+JWT bearer authentication scheme used by protected operations.
+
 Change password with a valid access token:
 
 ```bash
@@ -176,7 +201,15 @@ administration, and audit behaviors are isolated in their own modules.
 
 ## Next step
 
-Sprint 7 adds customers and sales-order workflows.
+Sprint 8 adds warehouse transfers and operational reports.
+
+## Sales workflow
+
+Sales orders move through `DRAFT`, `SUBMITTED`, and `COMPLETED`. Sales employees,
+managers, and administrators manage customers and orders. Completing a submitted
+order locks and validates every affected stock balance before making any change,
+then deducts all quantities and creates immutable `SALE` stock movements in one
+transaction. If any line has insufficient stock, the entire operation is rolled back.
 
 ## Purchasing workflow
 
