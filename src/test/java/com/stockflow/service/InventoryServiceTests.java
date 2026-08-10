@@ -4,6 +4,7 @@ import static org.mockito.Mockito.*;
 
 import com.stockflow.repository.ProductRepository;
 import com.stockflow.repository.WarehouseRepository;
+import com.stockflow.repository.StockMovementRepository;
 import com.stockflow.service.port.StockOperations;
 import org.junit.jupiter.api.Test;
 
@@ -11,7 +12,8 @@ class InventoryServiceTests {
   private final ProductRepository products = mock(ProductRepository.class);
   private final WarehouseRepository warehouses = mock(WarehouseRepository.class);
   private final StockOperations stock = mock(StockOperations.class);
-  private final InventoryService service = new InventoryService(products, warehouses, stock);
+  private final StockMovementRepository movements = mock(StockMovementRepository.class);
+  private final InventoryService service = new InventoryService(products, warehouses, stock, movements);
 
   @Test
   void summaryUsesRepositoryCounts() {

@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.util.List;
+import com.stockflow.domain.enums.MovementType;
 import org.springframework.data.domain.Page;
 import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -77,6 +78,14 @@ public class InventoryController {
     return inventory.move(r, Long.parseLong(auth.getName()));
   }
 
+  @GetMapping("/movements")
+  public Page<StockMovementDetailResponse> movements(@RequestParam(required=false) String q,
+      @RequestParam(required=false) Long productId, @RequestParam(required=false) Long warehouseId,
+      @RequestParam(required=false) MovementType type, @RequestParam(defaultValue="0") int page,
+      @RequestParam(defaultValue="20") int size) {
+    return inventory.movements(q, productId, warehouseId, type, page, size);
+  }
+
   /** Returns the available product categories. */
   @GetMapping("/categories")
   public List<LookupResponse> categories() {
@@ -97,6 +106,10 @@ public class InventoryController {
     return warehouses.warehouses();
   }
 
+  @GetMapping("/warehouses/manage")
+  @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+  public List<WarehouseResponse> managedWarehouses() { return warehouses.managedWarehouses(); }
+
   /** Performs the warehouse operation. */
   @PostMapping("/warehouses")
   @ResponseStatus(HttpStatus.CREATED)
@@ -104,4 +117,12 @@ public class InventoryController {
   public LookupResponse warehouse(@Valid @RequestBody WarehouseRequest r) {
     return warehouses.create(r);
   }
+
+  @PutMapping("/warehouses/{id}")
+  @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+  public WarehouseResponse warehouse(@PathVariable Long id, @Valid @RequestBody WarehouseUpdateRequest r) { return warehouses.update(id, r); }
+
+  @PutMapping("/categories/{id}")
+  @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+  public LookupResponse category(@PathVariable Long id, @Valid @RequestBody CategoryRequest r) { return categories.update(id, r); }
 }

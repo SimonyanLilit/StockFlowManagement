@@ -33,7 +33,7 @@ public class Product {
   @Column(name = "unit_price", nullable = false, precision = 19, scale = 2)
   private BigDecimal unitPrice;
 
-  @Column(name = "reorder_level", nullable = false, precision = 19, scale = 3)
+  @Column(name = "reorder_level", nullable = false, precision = 19, scale = 0)
   private BigDecimal reorderLevel;
 
   @Column(nullable = false)

@@ -27,10 +27,10 @@ public class StockMovement {
   @Column(name = "movement_type", nullable = false, length = 20)
   private MovementType movementType;
 
-  @Column(name = "quantity_change", nullable = false, precision = 19, scale = 3)
+  @Column(name = "quantity_change", nullable = false, precision = 19, scale = 0)
   private BigDecimal quantityChange;
 
-  @Column(name = "quantity_after", nullable = false, precision = 19, scale = 3)
+  @Column(name = "quantity_after", nullable = false, precision = 19, scale = 0)
   private BigDecimal quantityAfter;
 
   @Column(length = 120)
@@ -70,4 +70,15 @@ public class StockMovement {
   void create() {
     createdAt = Instant.now();
   }
+
+  public Long getId() { return id; }
+  public Product getProduct() { return product; }
+  public Warehouse getWarehouse() { return warehouse; }
+  public MovementType getMovementType() { return movementType; }
+  public BigDecimal getQuantityChange() { return quantityChange; }
+  public BigDecimal getQuantityAfter() { return quantityAfter; }
+  public String getReference() { return reference; }
+  public String getNotes() { return notes; }
+  public Long getPerformedBy() { return performedBy; }
+  public Instant getCreatedAt() { return createdAt; }
 }

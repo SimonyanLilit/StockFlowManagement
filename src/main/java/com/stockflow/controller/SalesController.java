@@ -72,6 +72,10 @@ public class SalesController {
     return service.complete(id, actor(auth));
   }
 
+  @PostMapping("/orders/{id}/cancel")
+  @PreAuthorize("hasAnyRole('ADMIN','MANAGER','SALES_EMPLOYEE')")
+  public SalesOrderResponse cancel(@PathVariable Long id) { return service.cancel(id); }
+
   private Long actor(JwtAuthenticationToken auth) {
     return Long.parseLong(auth.getName());
   }

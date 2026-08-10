@@ -11,5 +11,5 @@ public record ProductRequest(
     Long categoryId,
     @NotBlank @Size(max = 30) String unit,
     @NotNull @DecimalMin("0") BigDecimal unitPrice,
-    @NotNull @DecimalMin("0") BigDecimal reorderLevel,
+    @NotNull @DecimalMin("0") @Digits(integer = 19, fraction = 0) BigDecimal reorderLevel,
     Boolean active) {}

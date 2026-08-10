@@ -9,4 +9,5 @@ public interface WarehouseRepository extends JpaRepository<Warehouse, Long> {
   boolean existsByCodeIgnoreCase(String code);
 
   List<Warehouse> findAllByActiveTrueOrderByNameAsc();
+  List<Warehouse> findAllByOrderByNameAsc();
 }

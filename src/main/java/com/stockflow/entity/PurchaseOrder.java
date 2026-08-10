@@ -129,6 +129,12 @@ public class PurchaseOrder {
     approvedAt = Instant.now();
   }
 
+  public void cancel() {
+    if (status == PurchaseOrderStatus.RECEIVED || status == PurchaseOrderStatus.PARTIALLY_RECEIVED || status == PurchaseOrderStatus.CANCELLED)
+      throw new BusinessRuleException("Purchase order can no longer be cancelled");
+    status = PurchaseOrderStatus.CANCELLED;
+  }
+
   /** Updates receipt status after validation. */
   public void updateReceiptStatus() {
     status =

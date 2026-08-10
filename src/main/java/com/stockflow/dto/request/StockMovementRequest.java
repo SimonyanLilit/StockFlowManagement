@@ -9,6 +9,6 @@ public record StockMovementRequest(
     @NotNull Long productId,
     @NotNull Long warehouseId,
     @NotNull MovementType type,
-    @NotNull BigDecimal quantity,
+    @NotNull @Digits(integer = 19, fraction = 0) BigDecimal quantity,
     @Size(max = 120) String reference,
     @Size(max = 500) String notes) {}

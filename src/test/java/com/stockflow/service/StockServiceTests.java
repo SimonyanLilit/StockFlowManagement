@@ -39,6 +39,22 @@ class StockServiceTests {
   }
 
   @Test
+  void rejectsFractionalQuantityBeforeChangingStock() {
+    Product product = product(2L, "SKU-1");
+    Warehouse warehouse = warehouse(3L);
+
+    var exception =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                service.receive(
+                    product, warehouse, new BigDecimal("1.5"), "PO-1", null, 7L));
+
+    assertEquals("Quantity must be a whole number", exception.getMessage());
+    verifyNoInteractions(levels, movements);
+  }
+
+  @Test
   void issueValidatesEveryRequestBeforeChangingAnyLevel() {
     Warehouse warehouse = warehouse(3L);
     Product first = product(1L, "SKU-1");
@@ -86,6 +102,57 @@ class StockServiceTests {
         new BigDecimal("-10.000")
             .compareTo(
                 (BigDecimal) ReflectionTestUtils.getField(movement.getValue(), "quantityChange")));
+  }
+
+  @Test
+  void transferMovesStockAndCreatesPairedMovements() {
+    Product product = product(2L, "SKU-1");
+    Warehouse source = warehouse(3L);
+    Warehouse destination = warehouse(4L);
+    StockLevel sourceLevel = level(product, source, "12.000");
+    StockLevel destinationLevel = level(product, destination, "3.000");
+    when(levels.findByProductIdAndWarehouseId(2L, 3L)).thenReturn(Optional.of(sourceLevel));
+    when(levels.findByProductIdAndWarehouseId(2L, 4L)).thenReturn(Optional.of(destinationLevel));
+
+    service.transferAll(
+        List.of(new StockOperations.StockRequest(product, new BigDecimal("5.000"))),
+        source, destination, "TR-1", null, 7L);
+
+    assertEquals(0, new BigDecimal("7.000").compareTo(sourceLevel.getQuantity()));
+    assertEquals(0, new BigDecimal("8.000").compareTo(destinationLevel.getQuantity()));
+    ArgumentCaptor<StockMovement> movement = ArgumentCaptor.forClass(StockMovement.class);
+    verify(movements, times(2)).save(movement.capture());
+    assertEquals(
+        List.of(MovementType.TRANSFER_OUT, MovementType.TRANSFER_IN),
+        movement.getAllValues().stream()
+            .map(value -> (MovementType) ReflectionTestUtils.getField(value, "movementType"))
+            .toList());
+  }
+
+  @Test
+  void transferValidatesAllSourceStockBeforeChangingBalances() {
+    Warehouse source = warehouse(3L);
+    Warehouse destination = warehouse(4L);
+    Product first = product(1L, "SKU-1");
+    Product second = product(2L, "SKU-2");
+    StockLevel firstSource = level(first, source, "10.000");
+    StockLevel firstDestination = level(first, destination, "1.000");
+    StockLevel secondSource = level(second, source, "1.000");
+    when(levels.findByProductIdAndWarehouseId(1L, 3L)).thenReturn(Optional.of(firstSource));
+    when(levels.findByProductIdAndWarehouseId(1L, 4L)).thenReturn(Optional.of(firstDestination));
+    when(levels.findByProductIdAndWarehouseId(2L, 3L)).thenReturn(Optional.of(secondSource));
+
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> service.transferAll(
+            List.of(
+                new StockOperations.StockRequest(first, new BigDecimal("5.000")),
+                new StockOperations.StockRequest(second, new BigDecimal("2.000"))),
+            source, destination, "TR-1", null, 7L));
+
+    assertEquals(0, new BigDecimal("10.000").compareTo(firstSource.getQuantity()));
+    assertEquals(0, new BigDecimal("1.000").compareTo(firstDestination.getQuantity()));
+    verifyNoInteractions(movements);
   }
 
   private StockLevel level(Product product, Warehouse warehouse, String quantity) {

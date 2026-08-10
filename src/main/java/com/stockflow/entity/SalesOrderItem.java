@@ -21,7 +21,7 @@ public class SalesOrderItem {
   @JoinColumn(name = "product_id")
   private Product product;
 
-  @Column(nullable = false, precision = 19, scale = 3)
+  @Column(nullable = false, precision = 19, scale = 0)
   private BigDecimal quantity;
 
   @Column(name = "unit_price", nullable = false, precision = 19, scale = 2)

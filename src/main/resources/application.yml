@@ -51,6 +51,7 @@ server:
   shutdown: ${SERVER_SHUTDOWN:graceful}
 
 stockflow:
+  currency: ${STOCKFLOW_CURRENCY:AMD}
   security:
     bcrypt-strength: ${BCRYPT_STRENGTH:12}
     jwt:

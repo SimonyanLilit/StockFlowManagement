@@ -1,0 +1,8 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"><body>
+<section th:fragment="categories" id="categoriesPage" class="workspace-page" hidden>
+  <header><div><span class="eyebrow" th:text="#{ui.master.eyebrow}">INVENTORY SETUP</span><h1 th:text="#{ui.master.categories}">Product categories</h1><p th:text="#{ui.master.categories.description}">Organize products with reusable catalog classifications.</p></div><button id="addCategoryBtn" class="primary compact manager-only" hidden th:text="#{ui.category.add}">+ Add category</button></header>
+  <div class="toolbar toolbar-end"><button id="refreshCategories" class="secondary" th:text="#{ui.refresh}">Refresh</button></div><div id="categoryPageAlert" class="alert" role="alert"></div>
+  <section class="table-card"><div class="table-head"><div><h2 th:text="#{ui.master.categories}">Product categories</h2><p th:text="#{ui.master.categories.help}">Reusable classifications for organizing the product catalog.</p></div></div><div class="table-scroll"><table><thead><tr><th th:text="#{ui.name}">Name</th><th th:text="#{ui.description}">Description</th><th></th></tr></thead><tbody id="categoryRows"></tbody></table></div><div id="categoryEmpty" class="empty-state compact-empty" hidden><b>C</b><h2 th:text="#{ui.category.empty}">No categories yet</h2><p th:text="#{ui.category.empty.help}">Add categories to keep the product catalog organized.</p></div></section>
+</section>
+</body></html>

@@ -72,6 +72,10 @@ public class PurchasingController {
     return service.approve(id, actor(auth));
   }
 
+  @PostMapping("/orders/{id}/cancel")
+  @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+  public PurchaseOrderResponse cancel(@PathVariable Long id) { return service.cancel(id); }
+
   /** Receives purchase-order quantities into inventory atomically. */
   @PostMapping("/orders/{id}/receive")
   @PreAuthorize("hasAnyRole('ADMIN','MANAGER','WAREHOUSE_EMPLOYEE')")

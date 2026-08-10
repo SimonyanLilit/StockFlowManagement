@@ -7,6 +7,7 @@ import static org.mockito.Mockito.*;
 import com.stockflow.domain.enums.PurchaseOrderStatus;
 import com.stockflow.dto.request.*;
 import com.stockflow.entity.*;
+import com.stockflow.exception.BusinessRuleException;
 import com.stockflow.repository.*;
 import com.stockflow.service.port.StockOperations;
 import java.math.BigDecimal;
@@ -76,6 +77,27 @@ class PurchasingServiceTests {
                     List.of(new PurchaseOrderItemRequest(2L, BigDecimal.ONE, BigDecimal.ONE))),
                 7L));
     verifyNoInteractions(suppliers, orders);
+  }
+
+  @Test
+  void cancellationClosesAnApprovedOrderWithoutChangingStock() {
+    PurchaseOrder order = approvedOrder();
+    when(orders.findByIdForUpdate(10L)).thenReturn(Optional.of(order));
+
+    var result = service.cancel(10L);
+
+    assertEquals("CANCELLED", result.status());
+    verifyNoInteractions(stock);
+  }
+
+  @Test
+  void cancellationRejectsAnOrderAfterReceivingHasStarted() {
+    PurchaseOrder order = approvedOrder();
+    ReflectionTestUtils.setField(order, "status", PurchaseOrderStatus.PARTIALLY_RECEIVED);
+    when(orders.findByIdForUpdate(10L)).thenReturn(Optional.of(order));
+
+    assertThrows(BusinessRuleException.class, () -> service.cancel(10L));
+    assertEquals(PurchaseOrderStatus.PARTIALLY_RECEIVED, order.getStatus());
   }
 
   private PurchaseOrder approvedOrder() {

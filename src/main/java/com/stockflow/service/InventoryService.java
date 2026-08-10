@@ -3,12 +3,16 @@ package com.stockflow.service;
 import com.stockflow.dto.request.StockMovementRequest;
 import com.stockflow.dto.response.InventorySummaryResponse;
 import com.stockflow.dto.response.StockMovementResponse;
+import com.stockflow.dto.response.StockMovementDetailResponse;
+import com.stockflow.domain.enums.MovementType;
 import com.stockflow.entity.Product;
 import com.stockflow.entity.Warehouse;
 import com.stockflow.exception.ErrorCode;
 import com.stockflow.exception.ResourceNotFoundException;
 import com.stockflow.repository.ProductRepository;
 import com.stockflow.repository.WarehouseRepository;
+import com.stockflow.repository.StockMovementRepository;
+import org.springframework.data.domain.*;
 import com.stockflow.service.port.StockOperations;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -19,12 +23,21 @@ public class InventoryService {
   private final ProductRepository products;
   private final WarehouseRepository warehouses;
   private final StockOperations stock;
+  private final StockMovementRepository movements;
 
   public InventoryService(
-      ProductRepository products, WarehouseRepository warehouses, StockOperations stock) {
+      ProductRepository products, WarehouseRepository warehouses, StockOperations stock, StockMovementRepository movements) {
     this.products = products;
     this.warehouses = warehouses;
     this.stock = stock;
+    this.movements = movements;
+  }
+
+  @Transactional(readOnly = true)
+  public Page<StockMovementDetailResponse> movements(String q, Long productId, Long warehouseId,
+      MovementType type, int page, int size) {
+    Pageable pageable = PageRequest.of(Math.max(0, page), Math.min(Math.max(size, 1), 100), Sort.by(Sort.Direction.DESC, "createdAt", "id"));
+    return movements.search(q == null ? "" : q.trim(), productId, warehouseId, type, pageable).map(StockMovementDetailResponse::from);
   }
 
   /** Returns the current inventory summary metrics. */

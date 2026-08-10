@@ -1,0 +1,8 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"><body>
+<section th:fragment="warehouses" id="warehousesPage" class="workspace-page" hidden>
+  <header><div><span class="eyebrow" th:text="#{ui.master.eyebrow}">INVENTORY SETUP</span><h1 th:text="#{ui.master.warehouses}">Warehouses</h1><p th:text="#{ui.master.warehouses.description}">Maintain the stock locations used by inventory, purchasing, sales, and transfers.</p></div><button id="addWarehouseBtn" class="primary compact manager-only" hidden th:text="#{ui.warehouse.add}">+ Add warehouse</button></header>
+  <div class="toolbar toolbar-end"><button id="refreshWarehouses" class="secondary" th:text="#{ui.refresh}">Refresh</button></div><div id="warehousePageAlert" class="alert" role="alert"></div>
+  <section class="table-card"><div class="table-head"><div><h2 th:text="#{ui.master.warehouses}">Warehouses</h2><p th:text="#{ui.master.warehouses.help}">Active stock locations available to operational workflows.</p></div></div><div class="table-scroll"><table><thead><tr><th th:text="#{ui.code}">Code</th><th th:text="#{ui.name}">Name</th><th th:text="#{ui.location}">Location</th><th th:text="#{ui.status}">Status</th><th></th></tr></thead><tbody id="warehouseRows"></tbody></table></div><div id="warehouseEmpty" class="empty-state compact-empty" hidden><b>W</b><h2 th:text="#{ui.warehouse.empty}">No warehouses yet</h2><p th:text="#{ui.warehouse.empty.help}">Add a warehouse before recording stock or creating orders.</p></div></section>
+</section>
+</body></html>

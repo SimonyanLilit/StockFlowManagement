@@ -24,7 +24,7 @@ public class StockLevel {
   @JoinColumn(name = "warehouse_id")
   private Warehouse warehouse;
 
-  @Column(nullable = false, precision = 19, scale = 3)
+  @Column(nullable = false, precision = 19, scale = 0)
   private BigDecimal quantity = BigDecimal.ZERO;
 
   @Column(name = "updated_at", nullable = false)

@@ -32,6 +32,15 @@ public interface StockOperations {
   void issueAll(
       List<StockRequest> requests, Warehouse warehouse, String reference, String notes, Long actor);
 
+  /** Moves all requested quantities between warehouses as one atomic stock operation. */
+  void transferAll(
+      List<StockRequest> requests,
+      Warehouse source,
+      Warehouse destination,
+      String reference,
+      String notes,
+      Long actor);
+
   /** Describes a requested product quantity for a batch stock issue. */
   record StockRequest(Product product, BigDecimal quantity) {}
 

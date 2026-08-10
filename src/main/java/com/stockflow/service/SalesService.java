@@ -115,6 +115,9 @@ public class SalesService {
     return SalesOrderResponse.from(so);
   }
 
+  @Transactional
+  public SalesOrderResponse cancel(Long id) { SalesOrder so = locked(id); so.cancel(); return SalesOrderResponse.from(so); }
+
   private List<SalesOrderItem> items(List<SalesOrderItemRequest> values) {
     Set<Long> ids = new HashSet<>();
     return values.stream()

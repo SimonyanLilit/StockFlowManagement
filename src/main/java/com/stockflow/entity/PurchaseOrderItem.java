@@ -22,10 +22,10 @@ public class PurchaseOrderItem {
   @JoinColumn(name = "product_id")
   private Product product;
 
-  @Column(nullable = false, precision = 19, scale = 3)
+  @Column(nullable = false, precision = 19, scale = 0)
   private BigDecimal quantity;
 
-  @Column(name = "received_quantity", nullable = false, precision = 19, scale = 3)
+  @Column(name = "received_quantity", nullable = false, precision = 19, scale = 0)
   private BigDecimal receivedQuantity = BigDecimal.ZERO;
 
   @Column(name = "unit_cost", nullable = false, precision = 19, scale = 2)

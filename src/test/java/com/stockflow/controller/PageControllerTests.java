@@ -36,6 +36,14 @@ class PageControllerTests {
         .andExpect(status().isOk())
         .andExpect(content().string(org.hamcrest.Matchers.containsString("Пользователи и роли")))
         .andExpect(content().string(org.hamcrest.Matchers.containsString("purchaseOrderModal")))
-        .andExpect(content().string(org.hamcrest.Matchers.containsString("salesOrderModal")));
+        .andExpect(content().string(org.hamcrest.Matchers.containsString("salesOrderModal")))
+        .andExpect(content().string(org.hamcrest.Matchers.containsString("warehouseModal")))
+        .andExpect(content().string(org.hamcrest.Matchers.containsString("categoryModal")))
+        .andExpect(content().string(org.hamcrest.Matchers.containsString("warehousesPage")))
+        .andExpect(content().string(org.hamcrest.Matchers.containsString("categoriesPage")))
+        .andExpect(content().string(org.hamcrest.Matchers.containsString("transfersPage")))
+        .andExpect(content().string(org.hamcrest.Matchers.containsString("reportsPage")))
+        .andExpect(content().string(org.hamcrest.Matchers.containsString("movementsPage")))
+        .andExpect(content().string(org.hamcrest.Matchers.containsString("/js/master-data.js")));
   }
 }

@@ -4,6 +4,7 @@
   var key = 'stockflow.session';
   var session = null;
   var storage = window.sessionStorage;
+  var currency = (document.querySelector('meta[name="stockflow-currency"]') || {}).content || 'AMD';
   $.ajaxSetup({ headers: { 'Accept-Language': window.StockFlowI18n ? window.StockFlowI18n.language() : 'en' } });
 
   function restoreSession() {
@@ -70,7 +71,10 @@
     escapeHtml: escapeHtml, getSession: function () { return session; },
     t: function (value, variables) { return window.StockFlowI18n ? window.StockFlowI18n.t(value, variables) : value; },
     language: function () { return window.StockFlowI18n ? window.StockFlowI18n.language() : 'en'; },
+    currency: function () { return currency; },
     formatDate: function (value) { return new Intl.DateTimeFormat(window.StockFlowI18n ? window.StockFlowI18n.language() : 'en').format(new Date(value)); },
+    formatQuantity: function (value) { return new Intl.NumberFormat(window.StockFlowI18n ? window.StockFlowI18n.language() : 'en', { maximumFractionDigits: 0 }).format(Number(value || 0)); },
+    formatCurrency: function (value) { return new Intl.NumberFormat(window.StockFlowI18n ? window.StockFlowI18n.language() : 'en', { style: 'currency', currency: currency, currencyDisplay: 'narrowSymbol', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(value || 0)); },
     formatNumber: function (value, options) { return new Intl.NumberFormat(window.StockFlowI18n ? window.StockFlowI18n.language() : 'en', options).format(value); }
   };
 })(window, jQuery);

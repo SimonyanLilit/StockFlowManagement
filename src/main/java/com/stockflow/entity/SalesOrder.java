@@ -116,6 +116,12 @@ public class SalesOrder {
     completedAt = Instant.now();
   }
 
+  public void cancel() {
+    if (status == SalesOrderStatus.COMPLETED || status == SalesOrderStatus.CANCELLED)
+      throw new BusinessRuleException("Sales order can no longer be cancelled");
+    status = SalesOrderStatus.CANCELLED;
+  }
+
   private void requireStatus(SalesOrderStatus expected) {
     if (status != expected)
       throw new BusinessRuleException("Sales order must be " + expected.name().toLowerCase());

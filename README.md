@@ -79,6 +79,11 @@ policy, template caching, graceful shutdown, localization, Flyway, and managemen
 endpoints. The real configuration file is outside the Git worktree and cannot
 be accidentally committed from this repository.
 
+`STOCKFLOW_CURRENCY` defines the accounting currency used by product prices,
+orders, dashboards, reports, and CSV headings. It defaults to `AMD`. Inventory
+quantities are whole units; fractional quantities are rejected by both the API
+and the stock service.
+
 ## Local administrator
 
 The application creates the administrator configured by `ADMIN_EMAIL` and
@@ -199,9 +204,34 @@ The frontend deliberately has no build step. Shared authentication/session and A
 behavior lives in `js/core.js`; the login, application shell, inventory, user
 administration, and audit behaviors are isolated in their own modules.
 
+## Sprint 9 workspace
+
+The responsive workspace completes the Sprint 0–9 workflows: product and stock
+operations, warehouse and category management, suppliers and purchasing,
+customers and sales, warehouse transfers, stock-movement history, operational
+reports with CSV export, security administration, and the operational dashboard.
+Role-aware controls expose only authorized actions, while lifecycle transitions
+remain enforced by the backend.
+
 ## Next step
 
-Sprint 8 adds warehouse transfers and operational reports.
+Sprint 10 adds real-time notifications and dashboard updates.
+
+## Warehouse transfers
+
+Transfers move through `DRAFT`, `SUBMITTED`, `APPROVED`, and `COMPLETED`.
+Managers create, edit, submit, and approve transfers; managers and warehouse
+employees can complete an approved transfer. Completion locks and validates all
+source balances before applying any changes, then creates paired `TRANSFER_OUT`
+and `TRANSFER_IN` movements in one transaction.
+
+Transfer endpoints are under `/api/v1/transfers/**`.
+
+## Operational reports
+
+Read-only endpoints under `/api/v1/reports/**` provide dashboard totals,
+warehouse-level inventory valuation and low-stock filtering, completed-sales
+summaries by date range, and stock-movement summaries by date range.
 
 ## Sales workflow
 

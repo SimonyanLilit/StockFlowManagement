@@ -6,5 +6,7 @@ public enum MovementType {
   ISSUE,
   ADJUSTMENT,
   PURCHASE_RECEIPT,
-  SALE
+  SALE,
+  TRANSFER_OUT,
+  TRANSFER_IN
 }

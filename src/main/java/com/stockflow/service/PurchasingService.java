@@ -126,6 +126,9 @@ public class PurchasingService {
     return PurchaseOrderResponse.from(po);
   }
 
+  @Transactional
+  public PurchaseOrderResponse cancel(Long id) { PurchaseOrder po = locked(id); po.cancel(); return PurchaseOrderResponse.from(po); }
+
   /** Receives purchase-order quantities into inventory atomically. */
   @Transactional
   public PurchaseOrderResponse receive(Long id, PurchaseReceiptRequest r, Long actor) {

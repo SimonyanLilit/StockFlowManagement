@@ -5,6 +5,7 @@ import com.stockflow.dto.response.LookupResponse;
 import com.stockflow.entity.Category;
 import com.stockflow.exception.ConflictException;
 import com.stockflow.exception.ErrorCode;
+import com.stockflow.exception.ResourceNotFoundException;
 import com.stockflow.repository.CategoryRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -40,5 +41,15 @@ public class CategoryService {
     Category category = categories.save(new Category(name, request.description()));
     return new LookupResponse(
         category.getId(), null, category.getName(), category.getDescription());
+  }
+
+  @Transactional
+  public LookupResponse update(Long id, CategoryRequest request) {
+    Category category = categories.findById(id).orElseThrow(() -> new ResourceNotFoundException(ErrorCode.CATEGORY_NOT_FOUND, "Category not found"));
+    String name = request.name().trim();
+    if (!category.getName().equalsIgnoreCase(name) && categories.existsByNameIgnoreCase(name))
+      throw new ConflictException(ErrorCode.CATEGORY_ALREADY_EXISTS, "Category already exists");
+    category.update(name, request.description() == null || request.description().isBlank() ? null : request.description().trim());
+    return new LookupResponse(category.getId(), null, category.getName(), category.getDescription());
   }
 }

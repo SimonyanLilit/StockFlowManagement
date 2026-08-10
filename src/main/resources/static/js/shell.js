@@ -11,18 +11,24 @@
     $('#avatar').text((user.firstName[0] + user.lastName[0]).toUpperCase());
     $('#welcomeTitle').text(StockFlow.t('Good to see you') + ', ' + user.firstName);
     $('.admin-only').toggle(user.roles.indexOf('ADMIN') >= 0);
+    $('.manager-only').prop('hidden', user.roles.indexOf('ADMIN') < 0 && user.roles.indexOf('MANAGER') < 0);
   }
 
   function showPage(name) {
     $('.workspace-page').prop('hidden', true).hide();
     $('nav button').removeClass('active');
     $('nav button[data-view="' + name + '"]').addClass('active');
-    if (name === 'overview') { $('#overviewPage').prop('hidden', false).show(); StockFlow.Inventory.loadSummary(); return; }
+    if (name === 'overview') { $('#overviewPage').prop('hidden', false).show(); StockFlow.Overview.load(); return; }
     if (name === 'inventory') { $('#inventoryPage').prop('hidden', false).show(); StockFlow.Inventory.load(); return; }
+    if (name === 'warehouses') { $('#warehousesPage').prop('hidden', false).show(); StockFlow.MasterData.loadWarehouses(); return; }
+    if (name === 'categories') { $('#categoriesPage').prop('hidden', false).show(); StockFlow.MasterData.loadCategories(); return; }
     if (name === 'orders') { $('#ordersPage').prop('hidden', false).show(); StockFlow.Purchasing.loadOrders(); return; }
     if (name === 'suppliers') { $('#suppliersPage').prop('hidden', false).show(); StockFlow.Purchasing.loadSuppliers(); return; }
     if (name === 'sales-orders') { $('#salesOrdersPage').prop('hidden', false).show(); StockFlow.Sales.loadOrders(); return; }
     if (name === 'customers') { $('#customersPage').prop('hidden', false).show(); StockFlow.Sales.loadCustomers(); return; }
+    if (name === 'transfers') { $('#transfersPage').prop('hidden', false).show(); StockFlow.Transfers.load(); return; }
+    if (name === 'movements') { $('#movementsPage').prop('hidden', false).show(); StockFlow.Reports.loadMovements(); return; }
+    if (name === 'reports') { $('#reportsPage').prop('hidden', false).show(); StockFlow.Reports.loadReports(); return; }
     if (name === 'users') { $('#usersPage').prop('hidden', false).show(); StockFlow.Users.load(); return; }
     if (name === 'access') { $('#accessPage').prop('hidden', false).show(); StockFlow.AccessRules.load(); return; }
     if (name === 'audit') { $('#auditPage').prop('hidden', false).show(); StockFlow.Audit.load(); return; }
@@ -47,8 +53,10 @@
   }
 
   renderIdentity(session.user);
-  StockFlow.Inventory.init(); StockFlow.Users.init(); StockFlow.Audit.init(); StockFlow.Account.init(); StockFlow.AccessRules.init(); StockFlow.Purchasing.init(); StockFlow.Sales.init();
+  StockFlow.Inventory.init(); StockFlow.MasterData.init(); StockFlow.Overview.init(); StockFlow.Users.init(); StockFlow.Audit.init(); StockFlow.Account.init(); StockFlow.AccessRules.init(); StockFlow.Purchasing.init(); StockFlow.Sales.init(); StockFlow.Transfers.init(); StockFlow.Reports.init();
   $('nav button[data-view]').on('click', function () { showPage($(this).data('view')); });
+  $('#mobileNavToggle').on('click', function () { var open=$('.sidebar').toggleClass('nav-open').hasClass('nav-open'); $(this).attr('aria-expanded',open); });
+  $('.sidebar nav button[data-view]').on('click', function () { $('.sidebar').removeClass('nav-open'); $('#mobileNavToggle').attr('aria-expanded','false'); });
   $('#logoutBtn').on('click', function () { StockFlow.signOut(true); });
   $('.modal-close').on('click', function () { $(this).closest('.modal').prop('hidden', true); $('.modal .alert').removeClass('error').empty(); });
   showPage('overview');

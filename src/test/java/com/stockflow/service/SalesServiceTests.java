@@ -6,6 +6,7 @@ import static org.mockito.Mockito.*;
 
 import com.stockflow.domain.enums.SalesOrderStatus;
 import com.stockflow.entity.*;
+import com.stockflow.exception.BusinessRuleException;
 import com.stockflow.repository.*;
 import com.stockflow.service.port.StockOperations;
 import java.math.BigDecimal;
@@ -41,6 +42,27 @@ class SalesServiceTests {
         .issueAll(anyList(), eq(order.getWarehouse()), anyString(), isNull(), eq(7L));
     assertThrows(IllegalArgumentException.class, () -> service.complete(10L, 7L));
     assertEquals(SalesOrderStatus.SUBMITTED, order.getStatus());
+  }
+
+  @Test
+  void cancellationClosesASubmittedOrderWithoutChangingStock() {
+    SalesOrder order = submittedOrder(new BigDecimal("2.000"));
+    when(orders.findByIdForUpdate(10L)).thenReturn(Optional.of(order));
+
+    var result = service.cancel(10L);
+
+    assertEquals("CANCELLED", result.status());
+    verifyNoInteractions(stock);
+  }
+
+  @Test
+  void cancellationRejectsACompletedOrder() {
+    SalesOrder order = submittedOrder(new BigDecimal("2.000"));
+    ReflectionTestUtils.setField(order, "status", SalesOrderStatus.COMPLETED);
+    when(orders.findByIdForUpdate(10L)).thenReturn(Optional.of(order));
+
+    assertThrows(BusinessRuleException.class, () -> service.cancel(10L));
+    assertEquals(SalesOrderStatus.COMPLETED, order.getStatus());
   }
 
   private SalesOrder submittedOrder(BigDecimal quantity) {

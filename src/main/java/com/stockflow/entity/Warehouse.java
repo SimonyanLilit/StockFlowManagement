@@ -68,4 +68,11 @@ public class Warehouse {
   public boolean isActive() {
     return active;
   }
+
+  public void update(String code, String name, String location, boolean active) {
+    this.code = code;
+    this.name = name;
+    this.location = location;
+    this.active = active;
+  }
 }

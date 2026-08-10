@@ -8,17 +8,23 @@
     <div class="content">
       <section th:replace="~{fragments/app/overview :: overview}"></section>
       <section th:replace="~{fragments/app/inventory :: inventory}"></section>
+      <section th:replace="~{fragments/app/warehouses :: warehouses}"></section>
+      <section th:replace="~{fragments/app/categories :: categories}"></section>
       <th:block th:replace="~{fragments/app/purchasing :: purchasing}"></th:block>
       <th:block th:replace="~{fragments/app/sales :: sales}"></th:block>
+      <section th:replace="~{fragments/app/transfers :: transfers}"></section>
+      <th:block th:replace="~{fragments/app/reports :: reports}"></th:block>
       <th:block th:replace="~{fragments/app/administration :: administration}"></th:block>
       <section th:replace="~{fragments/app/account :: account}"></section>
     </div>
   </main>
 
   <div th:replace="~{fragments/modals/inventory :: inventory}"></div>
+  <th:block th:replace="~{fragments/modals/master-data :: masterData}"></th:block>
   <th:block th:replace="~{fragments/modals/administration :: administration}"></th:block>
   <th:block th:replace="~{fragments/modals/purchasing :: purchasing}"></th:block>
   <th:block th:replace="~{fragments/modals/sales :: sales}"></th:block>
+  <div th:replace="~{fragments/modals/transfers :: transfers}"></div>
   <div th:replace="~{fragments/common/footer :: footer}"></div>
   <th:block th:replace="~{fragments/common/scripts :: workspace}"></th:block>
 </body>

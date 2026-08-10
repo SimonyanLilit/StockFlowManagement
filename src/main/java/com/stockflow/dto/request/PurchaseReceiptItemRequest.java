@@ -6,4 +6,4 @@ import java.math.BigDecimal;
 /** Carries validated input for purchase receipt item operations. */
 public record PurchaseReceiptItemRequest(
     @NotNull Long itemId,
-    @NotNull @DecimalMin(value = "0", inclusive = false) BigDecimal quantity) {}
+    @NotNull @DecimalMin("1") @Digits(integer = 19, fraction = 0) BigDecimal quantity) {}
