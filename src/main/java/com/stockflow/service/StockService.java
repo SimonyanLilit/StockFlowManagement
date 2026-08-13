@@ -15,6 +15,8 @@ import java.math.BigDecimal;
 import java.util.*;
 
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class StockService implements StockOperations {
+    private static final Logger log = LoggerFactory.getLogger(StockService.class);
     private final StockLevelRepository levels;
     private final StockMovementRepository movements;
     private final ApplicationEventPublisher events;
@@ -70,6 +73,8 @@ public class StockService implements StockOperations {
         BigDecimal after = apply(level, change);
         levels.save(level);
         record(product, warehouse, type, change, after, reference, notes, actor);
+        log.info("Stock adjusted productId={} warehouseId={} type={} change={} quantityAfter={} actorId={}",
+                product.getId(), warehouse.getId(), type, change, after, actor);
         return new StockAdjustment(change, after);
     }
 
@@ -108,6 +113,8 @@ public class StockService implements StockOperations {
                 reference,
                 notes,
                 actor);
+        log.info("Stock received productId={} warehouseId={} quantity={} quantityAfter={} reference={} actorId={}",
+                product.getId(), warehouse.getId(), quantity, after, reference, actor);
     }
 
     /**
@@ -157,6 +164,8 @@ public class StockService implements StockOperations {
             BigDecimal after = apply(lockedLevels.get(product.getId()), change);
             record(product, warehouse, MovementType.SALE, change, after, reference, notes, actor);
         }
+        log.info("Stock issue completed warehouseId={} lineCount={} reference={} actorId={}",
+                warehouse.getId(), sorted.size(), reference, actor);
     }
 
     /**
@@ -239,6 +248,8 @@ public class StockService implements StockOperations {
                     notes,
                     actor);
         }
+        log.info("Stock transfer completed sourceWarehouseId={} destinationWarehouseId={} lineCount={} reference={} actorId={}",
+                source.getId(), destination.getId(), sorted.size(), reference, actor);
     }
 
     private StockLevel findOrCreate(Product product, Warehouse warehouse) {

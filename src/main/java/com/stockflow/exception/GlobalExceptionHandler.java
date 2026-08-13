@@ -6,6 +6,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.context.i18n.LocaleContextHolder;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.AuthenticationException;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 /** Represents global exception handler error information. */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+  private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
   private final MessageBundleService messages;
 
   public GlobalExceptionHandler(MessageBundleService messages) {
@@ -26,6 +29,7 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(AuthenticationException.class)
   ResponseEntity<ApiError> authentication(
       AuthenticationException exception, HttpServletRequest request) {
+    log.warn("Authentication failed method={} path={}", request.getMethod(), request.getRequestURI());
     return response(
         HttpStatus.UNAUTHORIZED,
         ErrorCode.AUTHENTICATION_FAILED,
@@ -93,6 +97,16 @@ public class GlobalExceptionHandler {
         .body(
             ApiError.validation(
                 localized("Request validation failed"), request.getRequestURI(), fields));
+  }
+
+  @ExceptionHandler(Exception.class)
+  ResponseEntity<ApiError> unexpected(Exception exception, HttpServletRequest request) {
+    log.error("Unhandled API exception method={} path={}", request.getMethod(), request.getRequestURI(), exception);
+    return response(
+        HttpStatus.INTERNAL_SERVER_ERROR,
+        ErrorCode.INTERNAL_ERROR,
+        localized("An unexpected error occurred"),
+        request);
   }
 
   private ResponseEntity<ApiError> response(

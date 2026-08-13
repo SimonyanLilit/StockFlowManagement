@@ -7,6 +7,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.MessageSource;
 import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.mail.SimpleMailMessage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +17,7 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class EmailService implements PasswordCodeSender {
+    private static final Logger log = LoggerFactory.getLogger(EmailService.class);
     private final JavaMailSender mailSender;
     private final String from;
     private final MessageSource messages;
@@ -57,5 +60,6 @@ public class EmailService implements PasswordCodeSender {
                         new Object[]{user.getFirstName(), action, code, validMinutes},
                         locale));
         mailSender.send(message);
+        log.info("Password verification email sent userId={} purpose={}", user.getId(), purpose);
     }
 }

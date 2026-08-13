@@ -18,6 +18,8 @@ import java.time.Instant;
 import java.util.Locale;
 
 import org.springframework.security.authentication.AuthenticationManager;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -28,6 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class AuthService {
+    private static final Logger log = LoggerFactory.getLogger(AuthService.class);
 
     private final AuthenticationManager authenticationManager;
     private final UserRepository userRepository;
@@ -64,7 +67,9 @@ public class AuthService {
                         .findByEmailIgnoreCase(email)
                         .orElseThrow(
                                 () -> new ResourceNotFoundException(ErrorCode.USER_NOT_FOUND, "User not found"));
-        return createSession(user);
+        AuthResponse response = createSession(user);
+        log.info("User login succeeded userId={}", user.getId());
+        return response;
     }
 
     /**
@@ -84,6 +89,7 @@ public class AuthService {
         current.revoke(replacement.hash());
         refreshTokenRepository.save(
                 new RefreshToken(current.getUser(), replacement.hash(), replacement.expiresAt()));
+        log.debug("Refresh token rotated userId={}", current.getUser().getId());
 
         return response(
                 current.getUser(), tokenProvider.createAccessToken(current.getUser()), replacement.raw());
@@ -99,6 +105,7 @@ public class AuthService {
         refreshTokenRepository
                 .findActive(tokenProvider.hash(rawToken), Instant.now())
                 .ifPresent(token -> token.revoke(null));
+        log.debug("Logout processed");
     }
 
     /**
@@ -118,6 +125,7 @@ public class AuthService {
         }
         user.setPasswordHash(passwordEncoder.encode(request.newPassword()));
         refreshTokenRepository.revokeAllForUser(userId, Instant.now());
+        log.info("Password changed and sessions revoked userId={}", userId);
     }
 
     /**

@@ -10,11 +10,14 @@ import com.stockflow.service.port.StockOperations;
 import java.util.*;
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
 
 /** Coordinates transfer lifecycle and atomic stock movement. */
 @Service
 public class WarehouseTransferService {
+  private static final Logger log = LoggerFactory.getLogger(WarehouseTransferService.class);
   private final WarehouseTransferRepository transfers;
   private final WarehouseRepository warehouses;
   private final ProductRepository products;
@@ -52,9 +55,9 @@ public class WarehouseTransferService {
     return WarehouseTransferResponse.from(transfer);
   }
 
-  @Transactional public WarehouseTransferResponse submit(Long id) { WarehouseTransfer t=locked(id); t.submit(); return WarehouseTransferResponse.from(t); }
-  @Transactional public WarehouseTransferResponse approve(Long id, Long actor) { WarehouseTransfer t=locked(id); t.approve(actor); return WarehouseTransferResponse.from(t); }
-  @Transactional public WarehouseTransferResponse cancel(Long id) { WarehouseTransfer t=locked(id); t.cancel(); return WarehouseTransferResponse.from(t); }
+  @Transactional public WarehouseTransferResponse submit(Long id) { WarehouseTransfer t=locked(id); t.submit(); log.info("Warehouse transfer submitted transferId={} transferNumber={}", t.getId(), t.getTransferNumber()); return WarehouseTransferResponse.from(t); }
+  @Transactional public WarehouseTransferResponse approve(Long id, Long actor) { WarehouseTransfer t=locked(id); t.approve(actor); log.info("Warehouse transfer approved transferId={} transferNumber={} actorId={}", t.getId(), t.getTransferNumber(), actor); return WarehouseTransferResponse.from(t); }
+  @Transactional public WarehouseTransferResponse cancel(Long id) { WarehouseTransfer t=locked(id); t.cancel(); log.info("Warehouse transfer cancelled transferId={} transferNumber={}", t.getId(), t.getTransferNumber()); return WarehouseTransferResponse.from(t); }
 
   @Transactional
   public WarehouseTransferResponse complete(Long id, Long actor) {
@@ -62,6 +65,7 @@ public class WarehouseTransferService {
     stock.transferAll(transfer.getItems().stream().map(i -> new StockOperations.StockRequest(i.getProduct(), i.getQuantity())).toList(),
         transfer.getSourceWarehouse(), transfer.getDestinationWarehouse(), transfer.getTransferNumber(), transfer.getNotes(), actor);
     transfer.complete(actor);
+    log.info("Warehouse transfer completed transferId={} transferNumber={} actorId={}", transfer.getId(), transfer.getTransferNumber(), actor);
     return WarehouseTransferResponse.from(transfer);
   }
 

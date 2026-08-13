@@ -14,6 +14,8 @@ import java.util.*;
 
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
@@ -21,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class SalesService {
+    private static final Logger log = LoggerFactory.getLogger(SalesService.class);
     private final CustomerRepository customers;
     private final SalesOrderRepository orders;
     private final ProductRepository products;
@@ -131,6 +134,7 @@ public class SalesService {
     public SalesOrderResponse submit(Long id) {
         SalesOrder so = locked(id);
         so.submit();
+        log.info("Sales order submitted orderId={} orderNumber={}", so.getId(), so.getOrderNumber());
         return SalesOrderResponse.from(so);
     }
 
@@ -152,6 +156,7 @@ public class SalesService {
                         .toList();
         stock.issueAll(issues, so.getWarehouse(), so.getOrderNumber(), clean(so.getNotes()), actor);
         so.complete(actor);
+        log.info("Sales order completed orderId={} orderNumber={} actorId={}", so.getId(), so.getOrderNumber(), actor);
         return SalesOrderResponse.from(so);
     }
 
@@ -159,6 +164,7 @@ public class SalesService {
     public SalesOrderResponse cancel(Long id) {
         SalesOrder so = locked(id);
         so.cancel();
+        log.info("Sales order cancelled orderId={} orderNumber={}", so.getId(), so.getOrderNumber());
         return SalesOrderResponse.from(so);
     }
 

@@ -14,6 +14,8 @@ import java.util.*;
 
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
@@ -21,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 public class PurchasingService {
+    private static final Logger log = LoggerFactory.getLogger(PurchasingService.class);
     private final SupplierRepository suppliers;
     private final PurchaseOrderRepository orders;
     private final ProductRepository products;
@@ -149,6 +152,7 @@ public class PurchasingService {
     public PurchaseOrderResponse submit(Long id) {
         PurchaseOrder po = locked(id);
         po.submit();
+        log.info("Purchase order submitted orderId={} orderNumber={}", po.getId(), po.getOrderNumber());
         return PurchaseOrderResponse.from(po);
     }
 
@@ -163,6 +167,7 @@ public class PurchasingService {
     public PurchaseOrderResponse approve(Long id, Long actor) {
         PurchaseOrder po = locked(id);
         po.approve(actor);
+        log.info("Purchase order approved orderId={} orderNumber={} actorId={}", po.getId(), po.getOrderNumber(), actor);
         return PurchaseOrderResponse.from(po);
     }
 
@@ -170,6 +175,7 @@ public class PurchasingService {
     public PurchaseOrderResponse cancel(Long id) {
         PurchaseOrder po = locked(id);
         po.cancel();
+        log.info("Purchase order cancelled orderId={} orderNumber={}", po.getId(), po.getOrderNumber());
         return PurchaseOrderResponse.from(po);
     }
 
@@ -205,6 +211,8 @@ public class PurchasingService {
                     actor);
         }
         po.updateReceiptStatus();
+        log.info("Purchase order receipt processed orderId={} orderNumber={} lineCount={} status={} actorId={}",
+                po.getId(), po.getOrderNumber(), r.items().size(), po.getStatus(), actor);
         return PurchaseOrderResponse.from(po);
     }
 
