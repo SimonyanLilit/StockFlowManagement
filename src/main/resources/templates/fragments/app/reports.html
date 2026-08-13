@@ -1,16 +1,133 @@
 <!doctype html>
-<html xmlns:th="http://www.thymeleaf.org"><body>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
 <th:block th:fragment="reports">
-  <section id="reportsPage" class="workspace-page" hidden>
-    <header><div><span class="eyebrow" th:text="#{ui.reports.eyebrow}">OPERATIONAL INSIGHT</span><h1 th:text="#{ui.reports.heading}">Reports</h1><p th:text="#{ui.reports.description}">Review inventory value, completed sales, and stock movement totals.</p></div><button id="exportReport" class="secondary compact" th:text="#{ui.export.csv}">Export CSV</button></header>
-    <div id="reportAlert" class="alert" role="alert"></div>
-    <section class="report-section"><div class="table-head report-heading"><div><h2 th:text="#{ui.report.inventory}">Inventory valuation</h2><p th:text="#{ui.report.inventory.help}">Quantity and value by product and warehouse.</p></div><div class="inline-filters"><select id="reportWarehouse"><option value="" th:text="#{ui.warehouses.all}">All warehouses</option></select><label class="check"><input id="reportLowStock" type="checkbox"> <span th:text="#{ui.low.only}">Low stock only</span></label><button id="loadInventoryReport" class="secondary" th:text="#{ui.apply}">Apply</button></div></div><div class="table-card"><div class="table-scroll"><table><thead><tr><th th:text="#{ui.product}">Product</th><th th:text="#{ui.warehouse}">Warehouse</th><th th:text="#{ui.quantity}">Quantity</th><th><span th:text="#{ui.unit.price}">Unit price</span> <small class="currency-code" th:text="${currency ?: 'AMD'}">AMD</small></th><th><span th:text="#{ui.value}">Value</span> <small class="currency-code" th:text="${currency ?: 'AMD'}">AMD</small></th><th th:text="#{ui.status}">Status</th></tr></thead><tbody id="inventoryReportRows"></tbody></table></div><div id="inventoryReportEmpty" class="empty-state compact-empty" hidden><h2 th:text="#{ui.report.empty}">No report data</h2></div></div></section>
-    <section class="report-section"><div class="table-head report-heading"><div><h2 th:text="#{ui.report.period}">Period performance</h2><p th:text="#{ui.report.period.help}">Completed sales and movement totals for a date range.</p></div><div class="inline-filters"><input id="reportFrom" type="date"><input id="reportTo" type="date"><button id="loadPeriodReports" class="secondary" th:text="#{ui.apply}">Apply</button></div></div><div class="report-summary"><article><span th:text="#{ui.orders.completed}">Completed orders</span><strong id="reportCompletedOrders">—</strong></article><article><span th:text="#{ui.revenue}">Revenue</span><strong id="reportRevenue">—</strong></article><article><span th:text="#{ui.units.sold}">Units sold</span><strong id="reportUnitsSold">—</strong></article></div><div class="table-card"><div class="table-scroll"><table><thead><tr><th th:text="#{ui.movement.type}">Movement type</th><th th:text="#{ui.movements}">Movements</th><th th:text="#{ui.net.quantity}">Net quantity</th></tr></thead><tbody id="movementReportRows"></tbody></table></div><div id="movementReportEmpty" class="empty-state compact-empty" hidden><h2 th:text="#{ui.report.empty}">No report data</h2></div></div></section>
-  </section>
-  <section id="movementsPage" class="workspace-page" hidden>
-    <header><div><span class="eyebrow" th:text="#{ui.inventory.history.eyebrow}">INVENTORY AUDIT</span><h1 th:text="#{ui.inventory.history}">Stock movement history</h1><p th:text="#{ui.inventory.history.description}">Trace every immutable stock change across products and warehouses.</p></div></header>
-    <div class="toolbar"><input id="movementSearch" type="search" th:placeholder="#{ui.movement.search}"><select id="movementWarehouseFilter"><option value="" th:text="#{ui.warehouses.all}">All warehouses</option></select><select id="movementTypeFilter"><option value="" th:text="#{ui.movements.all}">All movement types</option><option value="RECEIPT">RECEIPT</option><option value="ISSUE">ISSUE</option><option value="ADJUSTMENT">ADJUSTMENT</option><option value="PURCHASE_RECEIPT">PURCHASE RECEIPT</option><option value="SALE">SALE</option><option value="TRANSFER_OUT">TRANSFER OUT</option><option value="TRANSFER_IN">TRANSFER IN</option></select><button id="searchMovements" class="secondary" th:text="#{ui.search}">Search</button></div>
-    <section class="table-card"><div class="table-scroll"><table><thead><tr><th th:text="#{ui.created}">Created</th><th th:text="#{ui.product}">Product</th><th th:text="#{ui.warehouse}">Warehouse</th><th th:text="#{ui.movement.type}">Type</th><th th:text="#{ui.change}">Change</th><th th:text="#{ui.balance}">Balance</th><th th:text="#{ui.reference}">Reference</th></tr></thead><tbody id="movementHistoryRows"></tbody></table></div><div id="movementHistoryEmpty" class="empty-state" hidden><h2 th:text="#{ui.movements.empty}">No stock movements found</h2></div><div class="pager"><button id="prevMovements" class="secondary" th:text="#{ui.previous}">Previous</button><span id="movementPageInfo"></span><button id="nextMovements" class="secondary" th:text="#{ui.next}">Next</button></div></section>
-  </section>
+    <section id="reportsPage" class="workspace-page" hidden>
+        <header>
+            <div><span class="eyebrow" th:text="#{ui.reports.eyebrow}">OPERATIONAL INSIGHT</span>
+                <h1 th:text="#{ui.reports.heading}">Reports</h1>
+                <p th:text="#{ui.reports.description}">Review inventory value, completed sales, and stock movement
+                    totals.</p></div>
+            <button id="exportReport" class="secondary compact" th:text="#{ui.export.csv}">Export CSV</button>
+        </header>
+        <div id="reportAlert" class="alert" role="alert"></div>
+        <section class="report-section">
+            <div class="table-head report-heading">
+                <div><h2 th:text="#{ui.report.inventory}">Inventory valuation</h2>
+                    <p th:text="#{ui.report.inventory.help}">Quantity and value by product and warehouse.</p></div>
+                <div class="inline-filters"><select id="reportWarehouse">
+                    <option value="" th:text="#{ui.warehouses.all}">All warehouses</option>
+                </select><label class="check"><input id="reportLowStock" type="checkbox"> <span
+                        th:text="#{ui.low.only}">Low stock only</span></label>
+                    <button id="loadInventoryReport" class="secondary" th:text="#{ui.apply}">Apply</button>
+                </div>
+            </div>
+            <div class="table-card">
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th th:text="#{ui.product}">Product</th>
+                            <th th:text="#{ui.warehouse}">Warehouse</th>
+                            <th th:text="#{ui.quantity}">Quantity</th>
+                            <th><span th:text="#{ui.unit.price}">Unit price</span> <small class="currency-code"
+                                                                                          th:text="${currency ?: 'AMD'}">AMD</small>
+                            </th>
+                            <th><span th:text="#{ui.value}">Value</span> <small class="currency-code"
+                                                                                th:text="${currency ?: 'AMD'}">AMD</small>
+                            </th>
+                            <th th:text="#{ui.status}">Status</th>
+                        </tr>
+                        </thead>
+                        <tbody id="inventoryReportRows"></tbody>
+                    </table>
+                </div>
+                <div id="inventoryReportEmpty" class="empty-state compact-empty" hidden><h2
+                        th:text="#{ui.report.empty}">No report data</h2></div>
+            </div>
+        </section>
+        <section class="report-section">
+            <div class="table-head report-heading">
+                <div><h2 th:text="#{ui.report.period}">Period performance</h2>
+                    <p th:text="#{ui.report.period.help}">Completed sales and movement totals for a date range.</p>
+                </div>
+                <div class="inline-filters"><input id="reportFrom" type="date"><input id="reportTo" type="date">
+                    <button id="loadPeriodReports" class="secondary" th:text="#{ui.apply}">Apply</button>
+                </div>
+            </div>
+            <div class="report-summary">
+                <article><span th:text="#{ui.orders.completed}">Completed orders</span><strong
+                        id="reportCompletedOrders">—</strong></article>
+                <article><span th:text="#{ui.revenue}">Revenue</span><strong id="reportRevenue">—</strong></article>
+                <article><span th:text="#{ui.units.sold}">Units sold</span><strong id="reportUnitsSold">—</strong>
+                </article>
+            </div>
+            <div class="table-card">
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th th:text="#{ui.movement.type}">Movement type</th>
+                            <th th:text="#{ui.movements}">Movements</th>
+                            <th th:text="#{ui.net.quantity}">Net quantity</th>
+                        </tr>
+                        </thead>
+                        <tbody id="movementReportRows"></tbody>
+                    </table>
+                </div>
+                <div id="movementReportEmpty" class="empty-state compact-empty" hidden><h2 th:text="#{ui.report.empty}">
+                    No report data</h2></div>
+            </div>
+        </section>
+    </section>
+    <section id="movementsPage" class="workspace-page" hidden>
+        <header>
+            <div><span class="eyebrow" th:text="#{ui.inventory.history.eyebrow}">INVENTORY AUDIT</span>
+                <h1 th:text="#{ui.inventory.history}">Stock movement history</h1>
+                <p th:text="#{ui.inventory.history.description}">Trace every immutable stock change across products and
+                    warehouses.</p></div>
+        </header>
+        <div class="toolbar"><input id="movementSearch" type="search" th:placeholder="#{ui.movement.search}"><select
+                id="movementWarehouseFilter">
+            <option value="" th:text="#{ui.warehouses.all}">All warehouses</option>
+        </select><select id="movementTypeFilter">
+            <option value="" th:text="#{ui.movements.all}">All movement types</option>
+            <option value="RECEIPT" th:text="#{ui.movement.receipt}">Receipt</option>
+            <option value="ISSUE" th:text="#{ui.movement.issue}">Issue</option>
+            <option value="ADJUSTMENT" th:text="#{ui.movement.adjustment}">Adjustment</option>
+            <option value="PURCHASE_RECEIPT" th:text="#{ui.movement.purchase.receipt}">Purchase receipt</option>
+            <option value="SALE" th:text="#{ui.movement.sale}">Sale</option>
+            <option value="TRANSFER_OUT" th:text="#{ui.movement.transfer.out}">Transfer out</option>
+            <option value="TRANSFER_IN" th:text="#{ui.movement.transfer.in}">Transfer in</option>
+        </select>
+            <button id="searchMovements" class="secondary" th:text="#{ui.search}">Search</button>
+        </div>
+        <section class="table-card">
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                    <tr>
+                        <th th:text="#{ui.created}">Created</th>
+                        <th th:text="#{ui.product}">Product</th>
+                        <th th:text="#{ui.warehouse}">Warehouse</th>
+                        <th th:text="#{ui.movement.type}">Type</th>
+                        <th th:text="#{ui.change}">Change</th>
+                        <th th:text="#{ui.balance}">Balance</th>
+                        <th th:text="#{ui.reference}">Reference</th>
+                    </tr>
+                    </thead>
+                    <tbody id="movementHistoryRows"></tbody>
+                </table>
+            </div>
+            <div id="movementHistoryEmpty" class="empty-state" hidden><h2 th:text="#{ui.movements.empty}">No stock
+                movements found</h2></div>
+            <div class="pager">
+                <button id="prevMovements" class="secondary" th:text="#{ui.previous}">Previous</button>
+                <span id="movementPageInfo"></span>
+                <button id="nextMovements" class="secondary" th:text="#{ui.next}">Next</button>
+            </div>
+        </section>
+    </section>
 </th:block>
-</body></html>
+</body>
+</html>

@@ -27,6 +27,7 @@ Thymeleaf page composition plus a CSS, JavaScript, and jQuery frontend.
 - Supplier master data and purchase orders with submit, approve, and partial-receipt workflows
 - Audited inventory domain: categories, products, warehouses, stock balances, and stock movements
 - Searchable product UI with receive, issue, and adjustment workflows
+- JWT-authenticated STOMP updates, durable user notifications, and live dashboard refreshes
 
 ## Prerequisites
 
@@ -204,18 +205,19 @@ The frontend deliberately has no build step. Shared authentication/session and A
 behavior lives in `js/core.js`; the login, application shell, inventory, user
 administration, and audit behaviors are isolated in their own modules.
 
-## Sprint 9 workspace
+## Sprint 10 workspace
 
-The responsive workspace completes the Sprint 0–9 workflows: product and stock
+The responsive workspace completes the Sprint 0–10 workflows: product and stock
 operations, warehouse and category management, suppliers and purchasing,
 customers and sales, warehouse transfers, stock-movement history, operational
 reports with CSV export, security administration, and the operational dashboard.
 Role-aware controls expose only authorized actions, while lifecycle transitions
 remain enforced by the backend.
 
-## Next step
-
-Sprint 10 adds real-time notifications and dashboard updates.
+Stock mutations publish application events inside the owning transaction. After-commit
+listeners broadcast inventory, activity, dashboard, and role-restricted low-stock events;
+manager and administrator alerts are also persisted in each user's notification inbox.
+WebSocket clients authenticate in the STOMP `CONNECT` frame using the current JWT.
 
 ## Warehouse transfers
 

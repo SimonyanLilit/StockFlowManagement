@@ -2,29 +2,32 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
 <th:block th:fragment="vendor">
-  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-  <script th:src="@{/js/i18n.js}"></script>
-  <script th:src="@{/js/core.js}"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script th:src="@{/js/i18n.js}"></script>
+    <script th:src="@{/js/core.js}"></script>
 </th:block>
 <th:block th:fragment="login">
-  <th:block th:replace="~{fragments/common/scripts :: vendor}"></th:block>
-  <script th:src="@{/js/login.js}"></script>
+    <th:block th:replace="~{fragments/common/scripts :: vendor}"></th:block>
+    <script th:src="@{/js/login.js}"></script>
 </th:block>
 <th:block th:fragment="workspace">
-  <th:block th:replace="~{fragments/common/scripts :: vendor}"></th:block>
-  <script th:src="@{/js/inventory.js}"></script>
-  <script th:src="@{/js/master-data.js}"></script>
-  <script th:src="@{/js/overview.js}"></script>
-  <script th:src="@{/js/users.js}"></script>
-  <script th:src="@{/js/audit.js}"></script>
-  <script th:src="@{/js/account.js}"></script>
-  <script th:src="@{/js/access-rules.js}"></script>
-  <script th:src="@{/js/purchasing.js}"></script>
-  <script th:src="@{/js/sales.js}"></script>
-  <script th:src="@{/js/workflow-actions.js}"></script>
-  <script th:src="@{/js/transfers.js}"></script>
-  <script th:src="@{/js/reports.js}"></script>
-  <script th:src="@{/js/shell.js}"></script>
+    <th:block th:replace="~{fragments/common/scripts :: vendor}"></th:block>
+    <script th:src="@{/js/inventory.js}"></script>
+    <script th:src="@{/js/master-data.js}"></script>
+    <script th:src="@{/js/overview.js}"></script>
+    <script th:src="@{/js/users.js}"></script>
+    <script th:src="@{/js/audit.js}"></script>
+    <script th:src="@{/js/account.js}"></script>
+    <script th:src="@{/js/access-rules.js}"></script>
+    <script th:src="@{/js/purchasing.js}"></script>
+    <script th:src="@{/js/sales.js}"></script>
+    <script th:src="@{/js/workflow-actions.js}"></script>
+    <script th:src="@{/js/transfers.js}"></script>
+    <script th:src="@{/js/reports.js}"></script>
+    <script th:src="@{/js/notifications.js}"></script>
+    <script th:src="@{/js/realtime.js}"></script>
+    <script th:src="@{/js/shell.js}"></script>
 </th:block>
 </body>
 </html>

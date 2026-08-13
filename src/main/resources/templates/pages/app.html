@@ -2,30 +2,61 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/common/head :: head(#{ui.workspace.title}, '/css/app-entry.css')}"></head>
 <body class="app-page-body">
-  <div class="grain"></div>
-  <main class="dashboard">
+<a class="skip-link" href="#workspaceContent">Skip to workspace</a>
+<div class="grain"></div>
+<div id="liveNotifications" class="live-notifications" aria-live="polite"></div>
+<main class="dashboard">
     <aside th:replace="~{fragments/app/sidebar :: sidebar}"></aside>
-    <div class="content">
-      <section th:replace="~{fragments/app/overview :: overview}"></section>
-      <section th:replace="~{fragments/app/inventory :: inventory}"></section>
-      <section th:replace="~{fragments/app/warehouses :: warehouses}"></section>
-      <section th:replace="~{fragments/app/categories :: categories}"></section>
-      <th:block th:replace="~{fragments/app/purchasing :: purchasing}"></th:block>
-      <th:block th:replace="~{fragments/app/sales :: sales}"></th:block>
-      <section th:replace="~{fragments/app/transfers :: transfers}"></section>
-      <th:block th:replace="~{fragments/app/reports :: reports}"></th:block>
-      <th:block th:replace="~{fragments/app/administration :: administration}"></th:block>
-      <section th:replace="~{fragments/app/account :: account}"></section>
+    <div id="workspaceContent" class="content" tabindex="-1">
+        <div class="workspace-topbar">
+            <div class="workspace-context" aria-live="polite">
+                <span>Workspace</span>
+                <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                <strong id="currentViewLabel">Overview</strong>
+            </div>
+            <div class="workspace-tools">
+          <span id="liveStatus" class="connection-status" role="status" aria-live="polite">
+            <i aria-hidden="true"></i><span>Connecting</span>
+          </span>
+                <button id="topbarNotifications" class="icon-button" type="button" title="Notifications"
+                        aria-label="Open notifications">
+                    <i class="bi bi-bell" aria-hidden="true"></i>
+                    <small id="topbarNotificationBadge" class="notification-badge" hidden>0</small>
+                </button>
+            </div>
+        </div>
+        <section th:replace="~{fragments/app/overview :: overview}"></section>
+        <section th:replace="~{fragments/app/inventory :: inventory}"></section>
+        <section th:replace="~{fragments/app/warehouses :: warehouses}"></section>
+        <section th:replace="~{fragments/app/categories :: categories}"></section>
+        <th:block th:replace="~{fragments/app/purchasing :: purchasing}"></th:block>
+        <th:block th:replace="~{fragments/app/sales :: sales}"></th:block>
+        <section th:replace="~{fragments/app/transfers :: transfers}"></section>
+        <th:block th:replace="~{fragments/app/reports :: reports}"></th:block>
+        <section id="notificationsPage" class="workspace-page" hidden>
+            <header>
+                <div><span class="eyebrow" th:text="#{ui.notifications.eyebrow}">LIVE INBOX</span>
+                    <h1 th:text="#{ui.notifications.heading}">Notifications</h1>
+                    <p th:text="#{ui.notifications.description}">Operational alerts addressed to you.</p></div>
+            </header>
+            <section class="table-card activity-card">
+                <div id="notificationList" class="activity-list"></div>
+                <div id="notificationsEmpty" class="empty-state compact-empty"><h2 th:text="#{ui.notifications.empty}">
+                    No notifications</h2></div>
+            </section>
+        </section>
+        <th:block th:replace="~{fragments/app/administration :: administration}"></th:block>
+        <section th:replace="~{fragments/app/account :: account}"></section>
     </div>
-  </main>
+</main>
 
-  <div th:replace="~{fragments/modals/inventory :: inventory}"></div>
-  <th:block th:replace="~{fragments/modals/master-data :: masterData}"></th:block>
-  <th:block th:replace="~{fragments/modals/administration :: administration}"></th:block>
-  <th:block th:replace="~{fragments/modals/purchasing :: purchasing}"></th:block>
-  <th:block th:replace="~{fragments/modals/sales :: sales}"></th:block>
-  <div th:replace="~{fragments/modals/transfers :: transfers}"></div>
-  <div th:replace="~{fragments/common/footer :: footer}"></div>
-  <th:block th:replace="~{fragments/common/scripts :: workspace}"></th:block>
+<div th:replace="~{fragments/modals/inventory :: inventory}"></div>
+<th:block th:replace="~{fragments/modals/master-data :: masterData}"></th:block>
+<th:block th:replace="~{fragments/modals/administration :: administration}"></th:block>
+<th:block th:replace="~{fragments/modals/purchasing :: purchasing}"></th:block>
+<th:block th:replace="~{fragments/modals/sales :: sales}"></th:block>
+<div th:replace="~{fragments/modals/transfers :: transfers}"></div>
+<div th:replace="~{fragments/common/footer :: footer}"></div>
+<th:block th:replace="~{fragments/common/scripts :: workspace}"></th:block>
 </body>
 </html>

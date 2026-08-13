@@ -42,7 +42,7 @@
 
   function openProduct(product) {
     loadLookups(function () {
-      $('#inventoryModal').prop('hidden', false); $('#productForm').show(); $('#movementForm').hide();
+      $('#inventoryModal').prop('hidden', false); $('#productForm').prop('hidden', false).show(); $('#movementForm').prop('hidden', true).hide();
       $('#inventoryModalTitle').text(StockFlow.t(product ? 'Edit product' : 'Add product')); $('#productId').val(product ? product.id : '');
       $('#productSku').val(product ? product.sku : ''); $('#productName').val(product ? product.name : ''); $('#productDescription').val(product ? product.description || '' : '');
       $('#productCategory').val(product ? product.categoryId || '' : ''); $('#productUnit').val(product ? product.unit : 'UNIT'); $('#productPrice').val(product ? product.unitPrice : 0); $('#productReorder').val(product ? product.reorderLevel : 0); $('#productActive').prop('checked', product ? product.active : true);
@@ -51,7 +51,7 @@
 
   function openMovement(product) {
     loadLookups(function () {
-      $('#inventoryModal').prop('hidden', false); $('#productForm').hide(); $('#movementForm').show(); $('#inventoryModalTitle').text(StockFlow.t('Move stock'));
+      $('#inventoryModal').prop('hidden', false); $('#productForm').prop('hidden', true).hide(); $('#movementForm').prop('hidden', false).show(); $('#inventoryModalTitle').text(StockFlow.t('Move stock'));
       $('#movementProductId').val(product.id); $('#movementProductName').text(product.name + ' · ' + product.sku + ' · ' + StockFlow.t('Current total: {{quantity}}', { quantity: StockFlow.formatQuantity(product.quantity) })); $('#movementQuantity').val('');
     });
   }

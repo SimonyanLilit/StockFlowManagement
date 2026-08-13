@@ -1,27 +1,55 @@
 <!doctype html>
-<html xmlns:th="http://www.thymeleaf.org"><body>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
 <aside th:fragment="sidebar" class="sidebar">
-  <a class="brand" th:href="@{/app.html}"><span class="brand-mark"><i class="bi bi-box-seam-fill"></i></span><span>StockFlow</span></a>
-  <button id="mobileNavToggle" class="mobile-nav-toggle" type="button" aria-expanded="false" th:attr="aria-label=#{ui.navigation.primary}"><i class="bi bi-list"></i></button>
-  <div th:replace="~{fragments/common/language-selector :: selector('language-picker sidebar-language')}"></div>
-  <div class="workspace-meta"><span th:text="#{ui.currency}">Currency</span><strong th:text="${currency ?: 'AMD'}">AMD</strong></div>
-  <nav th:attr="aria-label=#{ui.navigation.primary}">
-    <button class="active" data-view="overview"><i class="bi bi-grid-1x2-fill"></i><span th:text="#{ui.nav.overview}">Overview</span></button>
-    <button data-view="inventory"><i class="bi bi-boxes"></i><span th:text="#{ui.nav.inventory}">Inventory</span></button>
-    <button data-view="warehouses"><i class="bi bi-buildings"></i><span th:text="#{ui.nav.warehouses}">Warehouses</span></button>
-    <button data-view="categories"><i class="bi bi-tags"></i><span th:text="#{ui.nav.categories}">Categories</span></button>
-    <button data-view="orders"><i class="bi bi-cart3"></i><span th:text="#{ui.nav.orders}">Orders</span></button>
-    <button data-view="suppliers"><i class="bi bi-truck"></i><span th:text="#{ui.nav.suppliers}">Suppliers</span></button>
-    <button data-view="sales-orders"><i class="bi bi-receipt"></i><span th:text="#{ui.nav.sales.orders}">Sales orders</span></button>
-    <button data-view="customers"><i class="bi bi-people"></i><span th:text="#{ui.nav.customers}">Customers</span></button>
-    <button data-view="transfers"><i class="bi bi-arrow-left-right"></i><span th:text="#{ui.nav.transfers}">Transfers</span></button>
-    <button data-view="movements"><i class="bi bi-clock-history"></i><span th:text="#{ui.nav.movements}">Stock history</span></button>
-    <button data-view="reports"><i class="bi bi-bar-chart-line"></i><span th:text="#{ui.nav.reports}">Reports</span></button>
-    <button data-view="account"><i class="bi bi-shield-lock"></i><span th:text="#{ui.nav.security}">My security</span></button>
-    <button data-view="users" class="admin-only"><i class="bi bi-person-gear"></i><span th:text="#{ui.nav.users}">Users &amp; roles</span></button>
-    <button data-view="access" class="admin-only"><i class="bi bi-sliders"></i><span th:text="#{ui.nav.access}">Access rules</span></button>
-    <button data-view="audit" class="admin-only"><i class="bi bi-journal-check"></i><span th:text="#{ui.nav.audit}">Data audit</span></button>
-  </nav>
-  <div class="aside-bottom"><div class="avatar" id="avatar">SA</div><div><strong id="sideName"></strong><small id="sideRole"></small></div><button id="logoutBtn" th:title="#{ui.signout}" th:attr="aria-label=#{ui.signout}"><i class="bi bi-box-arrow-right"></i></button></div>
+    <a class="brand" th:href="@{/app.html}"><span class="brand-mark"><i class="bi bi-box-seam-fill"></i></span><span>StockFlow</span></a>
+    <button id="mobileNavToggle" class="mobile-nav-toggle" type="button" aria-expanded="false"
+            th:attr="aria-label=#{ui.navigation.primary}"><i class="bi bi-list"></i></button>
+    <div th:replace="~{fragments/common/language-selector :: selector('language-picker sidebar-language')}"></div>
+    <div class="workspace-meta"><span th:text="#{ui.currency}">Currency</span><strong
+            th:text="${currency ?: 'AMD'}">AMD</strong></div>
+    <nav th:attr="aria-label=#{ui.navigation.primary}">
+        <span class="nav-section-label">Workspace</span>
+        <button class="active" data-view="overview"><i class="bi bi-grid-1x2-fill"></i><span
+                th:text="#{ui.nav.overview}">Overview</span></button>
+        <button data-view="inventory"><i class="bi bi-boxes"></i><span th:text="#{ui.nav.inventory}">Inventory</span>
+        </button>
+        <button data-view="warehouses"><i class="bi bi-buildings"></i><span
+                th:text="#{ui.nav.warehouses}">Warehouses</span></button>
+        <button data-view="categories"><i class="bi bi-tags"></i><span th:text="#{ui.nav.categories}">Categories</span>
+        </button>
+        <span class="nav-section-label">Operations</span>
+        <button data-view="orders"><i class="bi bi-cart3"></i><span th:text="#{ui.nav.orders}">Orders</span></button>
+        <button data-view="suppliers"><i class="bi bi-truck"></i><span th:text="#{ui.nav.suppliers}">Suppliers</span>
+        </button>
+        <button data-view="sales-orders"><i class="bi bi-receipt"></i><span th:text="#{ui.nav.sales.orders}">Sales orders</span>
+        </button>
+        <button data-view="customers"><i class="bi bi-people"></i><span th:text="#{ui.nav.customers}">Customers</span>
+        </button>
+        <button data-view="transfers"><i class="bi bi-arrow-left-right"></i><span th:text="#{ui.nav.transfers}">Transfers</span>
+        </button>
+        <button data-view="movements"><i class="bi bi-clock-history"></i><span th:text="#{ui.nav.movements}">Stock history</span>
+        </button>
+        <button data-view="reports"><i class="bi bi-bar-chart-line"></i><span th:text="#{ui.nav.reports}">Reports</span>
+        </button>
+        <button data-view="notifications"><i class="bi bi-bell"></i><span th:text="#{ui.nav.notifications}">Notifications</span><small
+                id="notificationBadge" class="notification-badge" hidden>0</small></button>
+        <span class="nav-section-label">Settings</span>
+        <button data-view="account"><i class="bi bi-shield-lock"></i><span
+                th:text="#{ui.nav.security}">My security</span></button>
+        <button data-view="users" class="admin-only"><i class="bi bi-person-gear"></i><span th:text="#{ui.nav.users}">Users &amp; roles</span>
+        </button>
+        <button data-view="access" class="admin-only"><i class="bi bi-sliders"></i><span th:text="#{ui.nav.access}">Access rules</span>
+        </button>
+        <button data-view="audit" class="admin-only"><i class="bi bi-journal-check"></i><span th:text="#{ui.nav.audit}">Data audit</span>
+        </button>
+    </nav>
+    <div class="aside-bottom">
+        <div class="avatar" id="avatar">SA</div>
+        <div><strong id="sideName"></strong><small id="sideRole"></small></div>
+        <button id="logoutBtn" th:title="#{ui.signout}" th:attr="aria-label=#{ui.signout}"><i
+                class="bi bi-box-arrow-right"></i></button>
+    </div>
 </aside>
-</body></html>
+</body>
+</html>

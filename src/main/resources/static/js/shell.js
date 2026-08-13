@@ -15,9 +15,15 @@
   }
 
   function showPage(name) {
+    var $navigationItem = $('nav button[data-view="' + name + '"]');
+    if (!$navigationItem.length || ($navigationItem.hasClass('admin-only') && $navigationItem.css('display') === 'none')) name = 'overview';
     $('.workspace-page').prop('hidden', true).hide();
-    $('nav button').removeClass('active');
-    $('nav button[data-view="' + name + '"]').addClass('active');
+    $('nav button[data-view]').removeClass('active').removeAttr('aria-current');
+    $navigationItem = $('nav button[data-view="' + name + '"]').addClass('active').attr('aria-current', 'page');
+    var viewLabel = $.trim($navigationItem.find('span').first().text()) || 'Overview';
+    $('#currentViewLabel').text(viewLabel);
+    document.title = viewLabel + ' · StockFlow';
+    if (window.location.hash !== '#' + name) window.history.replaceState(null, '', '#' + name);
     if (name === 'overview') { $('#overviewPage').prop('hidden', false).show(); StockFlow.Overview.load(); return; }
     if (name === 'inventory') { $('#inventoryPage').prop('hidden', false).show(); StockFlow.Inventory.load(); return; }
     if (name === 'warehouses') { $('#warehousesPage').prop('hidden', false).show(); StockFlow.MasterData.loadWarehouses(); return; }
@@ -29,6 +35,7 @@
     if (name === 'transfers') { $('#transfersPage').prop('hidden', false).show(); StockFlow.Transfers.load(); return; }
     if (name === 'movements') { $('#movementsPage').prop('hidden', false).show(); StockFlow.Reports.loadMovements(); return; }
     if (name === 'reports') { $('#reportsPage').prop('hidden', false).show(); StockFlow.Reports.loadReports(); return; }
+    if (name === 'notifications') { $('#notificationsPage').prop('hidden', false).show(); StockFlow.Notifications.load(); return; }
     if (name === 'users') { $('#usersPage').prop('hidden', false).show(); StockFlow.Users.load(); return; }
     if (name === 'access') { $('#accessPage').prop('hidden', false).show(); StockFlow.AccessRules.load(); return; }
     if (name === 'audit') { $('#auditPage').prop('hidden', false).show(); StockFlow.Audit.load(); return; }
@@ -53,12 +60,24 @@
   }
 
   renderIdentity(session.user);
-  StockFlow.Inventory.init(); StockFlow.MasterData.init(); StockFlow.Overview.init(); StockFlow.Users.init(); StockFlow.Audit.init(); StockFlow.Account.init(); StockFlow.AccessRules.init(); StockFlow.Purchasing.init(); StockFlow.Sales.init(); StockFlow.Transfers.init(); StockFlow.Reports.init();
+  StockFlow.Inventory.init(); StockFlow.MasterData.init(); StockFlow.Overview.init(); StockFlow.Users.init(); StockFlow.Audit.init(); StockFlow.Account.init(); StockFlow.AccessRules.init(); StockFlow.Purchasing.init(); StockFlow.Sales.init(); StockFlow.Transfers.init(); StockFlow.Reports.init(); StockFlow.Notifications.init();
   $('nav button[data-view]').on('click', function () { showPage($(this).data('view')); });
+  $('#topbarNotifications').on('click', function () { showPage('notifications'); });
   $('#mobileNavToggle').on('click', function () { var open=$('.sidebar').toggleClass('nav-open').hasClass('nav-open'); $(this).attr('aria-expanded',open); });
   $('.sidebar nav button[data-view]').on('click', function () { $('.sidebar').removeClass('nav-open'); $('#mobileNavToggle').attr('aria-expanded','false'); });
   $('#logoutBtn').on('click', function () { StockFlow.signOut(true); });
-  $('.modal-close').on('click', function () { $(this).closest('.modal').prop('hidden', true); $('.modal .alert').removeClass('error').empty(); });
-  showPage('overview');
+  function closeModal($modal) {
+    $modal.prop('hidden', true); $modal.find('.alert').removeClass('error success').empty();
+  }
+  $('.modal-close').on('click', function () { closeModal($(this).closest('.modal')); });
+  $('.modal').on('click', function (event) { if (event.target === this) closeModal($(this)); });
+  $(document).on('keydown', function (event) {
+    if (event.key === 'Escape') closeModal($('.modal:visible').last());
+    if (event.altKey && event.key.toLowerCase() === 'h') { event.preventDefault(); showPage('overview'); }
+  });
+  $(window).on('hashchange', function () { showPage(window.location.hash.slice(1) || 'overview'); });
+  showPage(window.location.hash.slice(1) || 'overview');
   verifySession();
+  StockFlow.Realtime.connect();
+  StockFlow.Notifications.load();
 })(jQuery, window.StockFlow);
