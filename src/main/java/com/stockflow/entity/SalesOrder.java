@@ -7,8 +7,6 @@ import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
 import org.hibernate.envers.Audited;
-
-/** Represents the persisted sales order domain model. */
 @Entity
 @Table(name = "sales_orders")
 @Audited
@@ -60,7 +58,7 @@ public class SalesOrder {
       mappedBy = "salesOrder",
       cascade = CascadeType.ALL,
       orphanRemoval = true,
-      fetch = FetchType.EAGER)
+      fetch = FetchType.LAZY)
   private List<SalesOrderItem> items = new ArrayList<>();
 
   protected SalesOrder() {}
@@ -92,8 +90,6 @@ public class SalesOrder {
     totalAmount =
         items.stream().map(SalesOrderItem::getLineTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
   }
-
-  /** Updates draft after validation. */
   public void updateDraft(Customer customer, Warehouse warehouse, LocalDate date, String notes) {
     requireStatus(SalesOrderStatus.DRAFT);
     this.customer = customer;

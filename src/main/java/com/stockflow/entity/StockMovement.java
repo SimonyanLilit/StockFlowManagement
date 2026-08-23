@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import org.hibernate.envers.Audited;
 
-/** Represents the persisted stock movement domain model. */
+
 @Entity
 @Table(name = "stock_movements")
 @Audited

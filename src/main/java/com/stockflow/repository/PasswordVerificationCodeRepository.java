@@ -9,7 +9,7 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
-/** Provides persistence operations for password verification code data. */
+
 public interface PasswordVerificationCodeRepository
     extends JpaRepository<PasswordVerificationCode, UUID> {
   Optional<PasswordVerificationCode> findFirstByUserIdAndPurposeOrderByCreatedAtDesc(

@@ -18,9 +18,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Coordinates purchasing business operations and transactional rules.
- */
+
 @Service
 public class PurchasingService {
     private static final Logger log = LoggerFactory.getLogger(PurchasingService.class);
@@ -45,12 +43,6 @@ public class PurchasingService {
 
     /**
      * Returns a filtered, paginated order list.
-     *
-     * @param q      optional text used to filter the results
-     * @param status optional status used to filter the results
-     * @param page   zero-based page index
-     * @param size   maximum number of records requested per page
-     * @return result produced by the operation
      */
     @Transactional(readOnly = true)
     public Page<PurchaseOrderResponse> orders(
@@ -68,9 +60,6 @@ public class PurchasingService {
 
     /**
      * Returns one order by identifier.
-     *
-     * @param id identifier of the requested record
-     * @return result produced by the operation
      */
     @Transactional(readOnly = true)
     public PurchaseOrderResponse order(Long id) {
@@ -83,13 +72,7 @@ public class PurchasingService {
                                                 ErrorCode.PURCHASE_ORDER_NOT_FOUND, "Purchase order not found")));
     }
 
-    /**
-     * Creates order after validation.
-     *
-     * @param r     validated request payload
-     * @param actor identifier of the user performing the operation
-     * @return result produced by the operation
-     */
+
     @Transactional
     public PurchaseOrderResponse createOrder(PurchaseOrderRequest r, Long actor) {
         validateDates(r);
@@ -115,13 +98,7 @@ public class PurchasingService {
         return PurchaseOrderResponse.from(orders.save(po));
     }
 
-    /**
-     * Updates order after validation.
-     *
-     * @param id identifier of the requested record
-     * @param r  validated request payload
-     * @return result produced by the operation
-     */
+
     @Transactional
     public PurchaseOrderResponse updateOrder(Long id, PurchaseOrderRequest r) {
         validateDates(r);
@@ -144,9 +121,6 @@ public class PurchasingService {
 
     /**
      * Submits a draft order for further processing.
-     *
-     * @param id identifier of the requested record
-     * @return result produced by the operation
      */
     @Transactional
     public PurchaseOrderResponse submit(Long id) {
@@ -158,10 +132,6 @@ public class PurchasingService {
 
     /**
      * Approves a submitted purchase order.
-     *
-     * @param id    identifier of the requested record
-     * @param actor identifier of the user performing the operation
-     * @return result produced by the operation
      */
     @Transactional
     public PurchaseOrderResponse approve(Long id, Long actor) {
@@ -181,11 +151,6 @@ public class PurchasingService {
 
     /**
      * Receives purchase-order quantities into inventory atomically.
-     *
-     * @param id    identifier of the requested record
-     * @param r     validated request payload
-     * @param actor identifier of the user performing the operation
-     * @return result produced by the operation
      */
     @Transactional
     public PurchaseOrderResponse receive(Long id, PurchaseReceiptRequest r, Long actor) {

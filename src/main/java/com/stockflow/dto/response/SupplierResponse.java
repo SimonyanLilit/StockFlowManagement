@@ -14,7 +14,7 @@ public record SupplierResponse(
     boolean active,
     Instant createdAt,
     Instant updatedAt) {
-  /** Maps a supplier entity to its API representation. */
+
   public static SupplierResponse from(Supplier s) {
     return new SupplierResponse(
         s.getId(),

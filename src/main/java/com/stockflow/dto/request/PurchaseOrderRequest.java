@@ -5,7 +5,7 @@ import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 import java.util.List;
 
-/** Carries validated input for purchase order operations. */
+
 public record PurchaseOrderRequest(
     @NotNull Long supplierId,
     @NotNull Long warehouseId,

@@ -20,9 +20,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 
-/**
- * Coordinates token business operations and transactional rules.
- */
+
 @Service
 public class TokenService implements TokenProvider {
 
@@ -45,9 +43,6 @@ public class TokenService implements TokenProvider {
 
     /**
      * Creates a signed short-lived access token for the user.
-     *
-     * @param user user used by the operation
-     * @return result produced by the operation
      */
     @Override
     public String createAccessToken(User user) {
@@ -68,8 +63,6 @@ public class TokenService implements TokenProvider {
 
     /**
      * Creates a cryptographically secure refresh-token value and hash.
-     *
-     * @return result produced by the operation
      */
     @Override
     public RefreshTokenValue createRefreshToken() {
@@ -81,9 +74,6 @@ public class TokenService implements TokenProvider {
 
     /**
      * Returns the stable SHA-256 hash used to persist a token safely.
-     *
-     * @param rawToken raw token used by the operation
-     * @return result produced by the operation
      */
     @Override
     public String hash(String rawToken) {
@@ -98,8 +88,6 @@ public class TokenService implements TokenProvider {
 
     /**
      * Returns the configured access-token lifetime in seconds.
-     *
-     * @return result produced by the operation
      */
     @Override
     public long accessTokenExpiresInSeconds() {

@@ -13,9 +13,7 @@ import org.springframework.http.*;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * Exposes HTTP endpoints for request map operations.
- */
+
 @RestController
 @RequestMapping("/api/v1/admin/access-rules")
 @PreAuthorize("hasRole('ADMIN')")
@@ -28,35 +26,20 @@ public class RequestMapController {
         this.service = service;
     }
 
-    /**
-     * Returns the requested records.
-     *
-     * @return result produced by the operation
-     */
+
     @GetMapping
     public List<RequestMapResponse> list() {
         return service.list();
     }
 
-    /**
-     * Creates a new record after validation.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
-     */
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public RequestMapResponse create(@Valid @RequestBody RequestMapRequest request) {
         return service.create(request);
     }
 
-    /**
-     * Updates the identified record after validation.
-     *
-     * @param id      identifier of the requested record
-     * @param request validated request payload
-     * @return result produced by the operation
-     */
+
     @PutMapping("/{id}")
     public RequestMapResponse update(
             @PathVariable Long id, @Valid @RequestBody RequestMapRequest request) {
@@ -65,8 +48,6 @@ public class RequestMapController {
 
     /**
      * Deletes the identified record after enforcing business safeguards.
-     *
-     * @param id identifier of the requested record
      */
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

@@ -16,9 +16,7 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Coordinates request map business operations and transactional rules.
- */
+
 @Service
 public class RequestMapService {
     private final RequestMapRepository maps;
@@ -34,22 +32,13 @@ public class RequestMapService {
         this.authorizationManager = authorizationManager;
     }
 
-    /**
-     * Returns the requested records.
-     *
-     * @return result produced by the operation
-     */
+
     @Transactional(readOnly = true)
     public List<RequestMapResponse> list() {
         return maps.findAllByOrderByPriorityAscIdAsc().stream().map(RequestMapResponse::from).toList();
     }
 
-    /**
-     * Creates a new record after validation.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
-     */
+
     @Transactional
     public RequestMapResponse create(RequestMapRequest request) {
         if (maps.existsByNameIgnoreCase(request.name().trim()))
@@ -68,13 +57,7 @@ public class RequestMapService {
         return response;
     }
 
-    /**
-     * Updates the identified record after validation.
-     *
-     * @param id      identifier of the requested record
-     * @param request validated request payload
-     * @return result produced by the operation
-     */
+
     @Transactional
     public RequestMapResponse update(Long id, RequestMapRequest request) {
         RequestMap map = requireMap(id);
@@ -100,8 +83,6 @@ public class RequestMapService {
 
     /**
      * Deletes the identified record after enforcing business safeguards.
-     *
-     * @param id identifier of the requested record
      */
     @Transactional
     public void delete(Long id) {

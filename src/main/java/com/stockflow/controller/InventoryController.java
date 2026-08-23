@@ -19,9 +19,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * Exposes HTTP endpoints for inventory operations.
- */
+
 @RestController
 @RequestMapping("/api/v1/inventory")
 @Tag(name = "Inventory")
@@ -45,11 +43,6 @@ public class InventoryController {
 
     /**
      * Returns a filtered, paginated product list.
-     *
-     * @param q    optional text used to filter the results
-     * @param page zero-based page index
-     * @param size maximum number of records requested per page
-     * @return result produced by the operation
      */
     @GetMapping("/products")
     public Page<ProductResponse> products(
@@ -59,22 +52,13 @@ public class InventoryController {
         return products.products(q, page, size);
     }
 
-    /**
-     * Returns the current inventory summary metrics.
-     *
-     * @return result produced by the operation
-     */
+
     @GetMapping("/summary")
     public InventorySummaryResponse summary() {
         return inventory.summary();
     }
 
-    /**
-     * Creates a new record after validation.
-     *
-     * @param r validated request payload
-     * @return result produced by the operation
-     */
+
     @PostMapping("/products")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
@@ -82,13 +66,7 @@ public class InventoryController {
         return products.create(r);
     }
 
-    /**
-     * Updates the identified record after validation.
-     *
-     * @param id identifier of the requested record
-     * @param r  validated request payload
-     * @return result produced by the operation
-     */
+
     @PutMapping("/products/{id}")
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
     public ProductResponse update(@PathVariable Long id, @Valid @RequestBody ProductRequest r) {
@@ -97,10 +75,6 @@ public class InventoryController {
 
     /**
      * Applies a validated stock movement and records its immutable history entry.
-     *
-     * @param r    validated request payload
-     * @param auth authenticated JWT principal
-     * @return result produced by the operation
      */
     @PostMapping("/movements")
     @ResponseStatus(HttpStatus.CREATED)
@@ -118,22 +92,13 @@ public class InventoryController {
         return inventory.movements(q, productId, warehouseId, type, page, size);
     }
 
-    /**
-     * Returns the available product categories.
-     *
-     * @return result produced by the operation
-     */
+
     @GetMapping("/categories")
     public List<LookupResponse> categories() {
         return categories.categories();
     }
 
-    /**
-     * Performs the category operation.
-     *
-     * @param r validated request payload
-     * @return result produced by the operation
-     */
+
     @PostMapping("/categories")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
@@ -143,8 +108,6 @@ public class InventoryController {
 
     /**
      * Returns active warehouse lookup values.
-     *
-     * @return result produced by the operation
      */
     @GetMapping("/warehouses")
     public List<LookupResponse> warehouses() {
@@ -157,12 +120,7 @@ public class InventoryController {
         return warehouses.managedWarehouses();
     }
 
-    /**
-     * Performs the warehouse operation.
-     *
-     * @param r validated request payload
-     * @return result produced by the operation
-     */
+
     @PostMapping("/warehouses")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")

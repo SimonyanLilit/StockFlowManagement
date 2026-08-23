@@ -18,9 +18,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Coordinates sales business operations and transactional rules.
- */
+
 @Service
 public class SalesService {
     private static final Logger log = LoggerFactory.getLogger(SalesService.class);
@@ -45,12 +43,6 @@ public class SalesService {
 
     /**
      * Returns a filtered, paginated order list.
-     *
-     * @param q      optional text used to filter the results
-     * @param status optional status used to filter the results
-     * @param page   zero-based page index
-     * @param size   maximum number of records requested per page
-     * @return result produced by the operation
      */
     @Transactional(readOnly = true)
     public Page<SalesOrderResponse> orders(String q, SalesOrderStatus status, int page, int size) {
@@ -67,9 +59,6 @@ public class SalesService {
 
     /**
      * Returns one order by identifier.
-     *
-     * @param id identifier of the requested record
-     * @return result produced by the operation
      */
     @Transactional(readOnly = true)
     public SalesOrderResponse order(Long id) {
@@ -82,13 +71,7 @@ public class SalesService {
                                                 ErrorCode.SALES_ORDER_NOT_FOUND, "Sales order not found")));
     }
 
-    /**
-     * Creates order after validation.
-     *
-     * @param r     validated request payload
-     * @param actor identifier of the user performing the operation
-     * @return result produced by the operation
-     */
+
     @Transactional
     public SalesOrderResponse createOrder(SalesOrderRequest r, Long actor) {
         Customer c = activeCustomer(r.customerId());
@@ -105,13 +88,7 @@ public class SalesService {
         return SalesOrderResponse.from(orders.save(so));
     }
 
-    /**
-     * Updates order after validation.
-     *
-     * @param id identifier of the requested record
-     * @param r  validated request payload
-     * @return result produced by the operation
-     */
+
     @Transactional
     public SalesOrderResponse updateOrder(Long id, SalesOrderRequest r) {
         SalesOrder so = locked(id);
@@ -126,9 +103,6 @@ public class SalesService {
 
     /**
      * Submits a draft order for further processing.
-     *
-     * @param id identifier of the requested record
-     * @return result produced by the operation
      */
     @Transactional
     public SalesOrderResponse submit(Long id) {
@@ -140,10 +114,6 @@ public class SalesService {
 
     /**
      * Completes a submitted sales order and deducts stock atomically.
-     *
-     * @param id    identifier of the requested record
-     * @param actor identifier of the user performing the operation
-     * @return result produced by the operation
      */
     @Transactional
     public SalesOrderResponse complete(Long id, Long actor) {

@@ -2,7 +2,7 @@ package com.stockflow.dto.request;
 
 import jakarta.validation.constraints.*;
 
-/** Carries validated input for supplier operations. */
+
 public record SupplierRequest(
     @NotBlank @Size(max = 180) String companyName,
     @Size(max = 180) String contactName,

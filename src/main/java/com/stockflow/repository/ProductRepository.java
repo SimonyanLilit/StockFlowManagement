@@ -5,7 +5,7 @@ import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
-/** Provides persistence operations for product data. */
+
 public interface ProductRepository extends JpaRepository<Product, Long> {
   boolean existsBySkuIgnoreCase(String sku);
 

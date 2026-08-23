@@ -27,8 +27,6 @@ public class WarehouseService {
 
     /**
      * Returns active warehouse lookup values.
-     *
-     * @return result produced by the operation
      */
     @Transactional(readOnly = true)
     public List<LookupResponse> warehouses() {
@@ -50,9 +48,6 @@ public class WarehouseService {
 
     /**
      * Creates a warehouse after enforcing code uniqueness.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
      */
     @Transactional
     public LookupResponse create(WarehouseRequest request) {

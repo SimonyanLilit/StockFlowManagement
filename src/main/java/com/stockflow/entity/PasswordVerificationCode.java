@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Represents the persisted password verification code domain model. */
+
 @Entity
 @Table(name = "password_verification_codes")
 public class PasswordVerificationCode {
@@ -82,12 +82,12 @@ public class PasswordVerificationCode {
     return createdAt;
   }
 
-  /** Performs the record failed attempt operation. */
+
   public void recordFailedAttempt() {
     attempts++;
   }
 
-  /** Performs the consume operation. */
+
   public void consume() {
     consumedAt = Instant.now();
   }

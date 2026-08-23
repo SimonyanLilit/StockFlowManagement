@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.hibernate.envers.Audited;
 
-/** Represents the persisted request map domain model. */
+
 @Entity
 @Table(name = "request_maps")
 @Audited
@@ -62,7 +62,7 @@ public class RequestMap {
     updatedAt = Instant.now();
   }
 
-  /** Updates the identified record after validation. */
+
   public void update(
       String name, String pathPattern, String httpMethod, int priority, boolean enabled) {
     this.name = name;

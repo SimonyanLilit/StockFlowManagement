@@ -34,10 +34,6 @@ public class DatabaseRequestAuthorizationManager
 
     /**
      * Evaluates the request against the first matching database access rule.
-     *
-     * @param authentication authentication used by the operation
-     * @param context        context used by the operation
-     * @return result produced by the operation
      */
     @Override
     public AuthorizationDecision check(

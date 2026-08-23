@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.math.*;
 import org.hibernate.envers.Audited;
 
-/** Represents the persisted sales order item domain model. */
+
 @Entity
 @Table(name = "sales_order_items")
 @Audited

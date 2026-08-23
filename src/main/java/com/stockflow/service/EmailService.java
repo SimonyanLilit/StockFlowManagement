@@ -12,9 +12,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 
-/**
- * Coordinates email business operations and transactional rules.
- */
+
 @Service
 public class EmailService implements PasswordCodeSender {
     private static final Logger log = LoggerFactory.getLogger(EmailService.class);
@@ -33,11 +31,6 @@ public class EmailService implements PasswordCodeSender {
 
     /**
      * Sends a localized password verification email.
-     *
-     * @param user         user used by the operation
-     * @param purpose      purpose used by the operation
-     * @param code         code used by the operation
-     * @param validMinutes valid minutes used by the operation
      */
     @Override
     public void sendPasswordCode(

@@ -14,9 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * Exposes HTTP endpoints for customer operations.
- */
+
 @RestController
 @RequestMapping("/api/v1/sales/customers")
 @Tag(name = "Customers")
@@ -30,11 +28,6 @@ public class CustomerController {
 
     /**
      * Returns a filtered, paginated customer list.
-     *
-     * @param q    optional text used to filter the results
-     * @param page zero-based page index
-     * @param size maximum number of records requested per page
-     * @return result produced by the operation
      */
     @GetMapping
     public Page<CustomerResponse> customers(
@@ -46,20 +39,13 @@ public class CustomerController {
 
     /**
      * Returns active customers for order entry.
-     *
-     * @return result produced by the operation
      */
     @GetMapping("/active")
     public List<CustomerResponse> activeCustomers() {
         return service.activeCustomers();
     }
 
-    /**
-     * Creates customer after validation.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
-     */
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER','SALES_EMPLOYEE')")
@@ -67,13 +53,7 @@ public class CustomerController {
         return service.create(request);
     }
 
-    /**
-     * Updates customer after validation.
-     *
-     * @param id      identifier of the requested record
-     * @param request validated request payload
-     * @return result produced by the operation
-     */
+
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER','SALES_EMPLOYEE')")
     public CustomerResponse updateCustomer(

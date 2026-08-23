@@ -8,7 +8,7 @@ import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
-/** Provides persistence operations for purchase order data. */
+
 public interface PurchaseOrderRepository extends JpaRepository<PurchaseOrder, Long> {
   @Query(value = "select nextval('purchase_order_number_seq')", nativeQuery = true)
   Long nextOrderNumber();

@@ -24,7 +24,7 @@ public record PurchaseOrderResponse(
     Instant createdAt,
     Instant updatedAt,
     List<PurchaseOrderItemResponse> items) {
-  /** Maps a purchase order and its lines to an API representation. */
+
   public static PurchaseOrderResponse from(PurchaseOrder po) {
     return new PurchaseOrderResponse(
         po.getId(),

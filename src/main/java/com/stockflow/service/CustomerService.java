@@ -29,11 +29,6 @@ public class CustomerService {
 
     /**
      * Returns a filtered, paginated customer list.
-     *
-     * @param query optional text used to filter the results
-     * @param page  zero-based page index
-     * @param size  maximum number of records requested per page
-     * @return result produced by the operation
      */
     @Transactional(readOnly = true)
     public Page<CustomerResponse> customers(String query, int page, int size) {
@@ -47,8 +42,6 @@ public class CustomerService {
 
     /**
      * Returns active customers for order entry.
-     *
-     * @return result produced by the operation
      */
     @Transactional(readOnly = true)
     public List<CustomerResponse> activeCustomers() {
@@ -59,9 +52,6 @@ public class CustomerService {
 
     /**
      * Creates a customer after enforcing company-name uniqueness.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
      */
     @Transactional
     public CustomerResponse create(CustomerRequest request) {
@@ -82,10 +72,6 @@ public class CustomerService {
 
     /**
      * Updates a customer after enforcing company-name uniqueness.
-     *
-     * @param id      identifier of the requested record
-     * @param request validated request payload
-     * @return result produced by the operation
      */
     @Transactional
     public CustomerResponse update(Long id, CustomerRequest request) {

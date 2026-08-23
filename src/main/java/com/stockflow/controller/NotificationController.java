@@ -28,8 +28,6 @@ public class NotificationController {
     /**
      * Returns the authenticated user's most recent notifications.
      *
-     * @param auth  authenticated JWT principal
-     * @param limit maximum number of notifications to return
      * @return notifications ordered from newest to oldest
      */
     @GetMapping
@@ -40,7 +38,6 @@ public class NotificationController {
     /**
      * Returns the authenticated user's unread-notification count.
      *
-     * @param auth authenticated JWT principal
      * @return response containing the unread count
      */
     @GetMapping("/unread-count")
@@ -51,8 +48,6 @@ public class NotificationController {
     /**
      * Marks one notification owned by the authenticated user as read.
      *
-     * @param auth           authenticated JWT principal
-     * @param notificationId identifier of the notification to update
      * @return updated notification
      */
     @PostMapping("/{notificationId}/read")

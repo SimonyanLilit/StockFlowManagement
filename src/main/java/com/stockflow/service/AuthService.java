@@ -25,9 +25,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Coordinates auth business operations and transactional rules.
- */
+
 @Service
 public class AuthService {
     private static final Logger log = LoggerFactory.getLogger(AuthService.class);
@@ -53,9 +51,6 @@ public class AuthService {
 
     /**
      * Authenticates credentials and returns a new token pair.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
      */
     @Transactional
     public AuthResponse login(LoginRequest request) {
@@ -74,9 +69,6 @@ public class AuthService {
 
     /**
      * Rotates a valid refresh token and returns a new token pair.
-     *
-     * @param rawToken raw token used by the operation
-     * @return result produced by the operation
      */
     @Transactional
     public AuthResponse refresh(String rawToken) {
@@ -97,8 +89,6 @@ public class AuthService {
 
     /**
      * Revokes the supplied refresh token.
-     *
-     * @param rawToken raw token used by the operation
      */
     @Transactional
     public void logout(String rawToken) {
@@ -110,9 +100,6 @@ public class AuthService {
 
     /**
      * Changes the authenticated user's password and revokes active sessions.
-     *
-     * @param userId  user id used by the operation
-     * @param request validated request payload
      */
     @Transactional
     public void changePassword(Long userId, ChangePasswordRequest request) {
@@ -128,12 +115,7 @@ public class AuthService {
         log.info("Password changed and sessions revoked userId={}", userId);
     }
 
-    /**
-     * Returns the authenticated user's current profile.
-     *
-     * @param userId user id used by the operation
-     * @return result produced by the operation
-     */
+
     @Transactional(readOnly = true)
     public UserResponse me(Long userId) {
         return UserResponse.from(requireUser(userId));

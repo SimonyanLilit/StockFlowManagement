@@ -23,7 +23,7 @@ public record SalesOrderResponse(
     Instant createdAt,
     Instant updatedAt,
     List<SalesOrderItemResponse> items) {
-  /** Maps a sales order and its lines to an API representation. */
+
   public static SalesOrderResponse from(SalesOrder o) {
     return new SalesOrderResponse(
         o.getId(),

@@ -11,7 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import org.hibernate.envers.Audited;
 
-/** Represents the persisted role domain model. */
+
 @Entity
 @Table(name = "roles")
 @Audited

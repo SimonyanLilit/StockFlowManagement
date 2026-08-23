@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.Instant;
 import org.hibernate.envers.Audited;
 
-/** Represents the persisted customer domain model. */
+
 @Entity
 @Table(name = "customers")
 @Audited
@@ -48,7 +48,7 @@ public class Customer {
     update(company, contact, email, phone, address, true);
   }
 
-  /** Updates the identified record after validation. */
+
   public void update(
       String company, String contact, String email, String phone, String address, boolean active) {
     companyName = company;

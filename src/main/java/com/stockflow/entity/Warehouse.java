@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.Instant;
 import org.hibernate.envers.Audited;
 
-/** Represents the persisted warehouse domain model. */
+
 @Entity
 @Table(name = "warehouses")
 @Audited

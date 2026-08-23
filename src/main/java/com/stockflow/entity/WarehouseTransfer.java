@@ -37,7 +37,7 @@ public class WarehouseTransfer {
   @Column(name = "updated_at", nullable = false) private Instant updatedAt;
   @Column(name = "completed_at") private Instant completedAt;
 
-  @OneToMany(mappedBy = "transfer", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+  @OneToMany(mappedBy = "transfer", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
   private List<WarehouseTransferItem> items = new ArrayList<>();
 
   protected WarehouseTransfer() {}

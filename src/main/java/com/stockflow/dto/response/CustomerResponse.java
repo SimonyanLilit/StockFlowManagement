@@ -15,7 +15,7 @@ public record CustomerResponse(
     boolean active,
     Instant createdAt,
     Instant updatedAt) {
-  /** Maps a customer entity to its API representation. */
+
   public static CustomerResponse from(Customer c) {
     return new CustomerResponse(
         c.getId(),

@@ -3,7 +3,7 @@ package com.stockflow.dto.request;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
-/** Carries validated input for product operations. */
+
 public record ProductRequest(
     @NotBlank @Size(max = 60) String sku,
     @NotBlank @Size(max = 180) String name,

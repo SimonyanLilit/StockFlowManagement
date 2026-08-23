@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import org.hibernate.envers.Audited;
 
-/** Represents the persisted product domain model. */
+
 @Entity
 @Table(name = "products")
 @Audited
@@ -68,7 +68,7 @@ public class Product {
     updatedAt = Instant.now();
   }
 
-  /** Updates the identified record after validation. */
+
   public void update(
       String sku,
       String name,

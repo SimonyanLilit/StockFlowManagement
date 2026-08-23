@@ -30,11 +30,6 @@ public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
     /**
      * Writes the JSON response used when authentication is required.
-     *
-     * @param request   validated request payload
-     * @param response  response used by the operation
-     * @param exception exception used by the operation
-     * @throws IOException if the operation cannot be completed
      */
     @Override
     public void commence(

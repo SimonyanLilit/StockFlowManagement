@@ -42,11 +42,7 @@ public class InventoryService {
         return movements.search(q == null ? "" : q.trim(), productId, warehouseId, type, pageable).map(StockMovementDetailResponse::from);
     }
 
-    /**
-     * Returns the current inventory summary metrics.
-     *
-     * @return result produced by the operation
-     */
+
     @Transactional(readOnly = true)
     public InventorySummaryResponse summary() {
         return new InventorySummaryResponse(
@@ -55,10 +51,6 @@ public class InventoryService {
 
     /**
      * Applies a validated stock movement and returns its resulting quantities.
-     *
-     * @param r     validated request payload
-     * @param actor identifier of the user performing the operation
-     * @return result produced by the operation
      */
     @Transactional
     public StockMovementResponse move(StockMovementRequest r, Long actor) {

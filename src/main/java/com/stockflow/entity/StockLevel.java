@@ -5,7 +5,7 @@ import java.math.BigDecimal;
 import java.time.Instant;
 import org.hibernate.envers.Audited;
 
-/** Represents the persisted stock level domain model. */
+
 @Entity
 @Table(
     name = "stock_levels",

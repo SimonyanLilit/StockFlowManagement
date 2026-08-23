@@ -23,11 +23,6 @@ public class RealtimeOperationPublisher {
 
     /**
      * Broadcasts a completed order-status transition to activity and dashboard subscribers.
-     *
-     * @param domain business domain that produced the transition
-     * @param id     identifier of the changed record
-     * @param number human-readable record number
-     * @param status resulting workflow status
      */
     public void orderStatus(String domain, Long id, String number, String status) {
         RealtimeEventResponse event = RealtimeEventResponse.of("ORDER_STATUS_CHANGED",

@@ -15,9 +15,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * Exposes HTTP endpoints for user administration operations.
- */
+
 @RestController
 @RequestMapping("/api/v1/admin")
 @PreAuthorize("hasRole('ADMIN')")
@@ -30,14 +28,7 @@ public class UserAdministrationController {
         this.service = service;
     }
 
-    /**
-     * Performs the users operation.
-     *
-     * @param q    optional text used to filter the results
-     * @param page zero-based page index
-     * @param size maximum number of records requested per page
-     * @return result produced by the operation
-     */
+
     @GetMapping("/users")
     public Page<UserResponse> users(
             @RequestParam(required = false) String q,
@@ -46,26 +37,14 @@ public class UserAdministrationController {
         return service.list(q, page, size);
     }
 
-    /**
-     * Creates a new record after validation.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
-     */
+
     @PostMapping("/users")
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse create(@Valid @RequestBody AdminCreateUserRequest request) {
         return service.create(request);
     }
 
-    /**
-     * Updates the identified record after validation.
-     *
-     * @param id             identifier of the requested record
-     * @param request        validated request payload
-     * @param authentication authentication used by the operation
-     * @return result produced by the operation
-     */
+
     @PutMapping("/users/{id}")
     public UserResponse update(
             @PathVariable Long id,
@@ -76,9 +55,6 @@ public class UserAdministrationController {
 
     /**
      * Resets the user's password and revokes active sessions.
-     *
-     * @param id      identifier of the requested record
-     * @param request validated request payload
      */
     @PostMapping("/users/{id}/reset-password")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -87,11 +63,7 @@ public class UserAdministrationController {
         service.resetPassword(id, request.password());
     }
 
-    /**
-     * Returns the supported application roles.
-     *
-     * @return result produced by the operation
-     */
+
     @GetMapping("/roles")
     public RoleName[] roles() {
         return service.roleNames();

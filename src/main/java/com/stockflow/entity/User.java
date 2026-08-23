@@ -18,7 +18,7 @@ import java.util.Set;
 import org.hibernate.envers.Audited;
 import org.hibernate.envers.NotAudited;
 
-/** Represents the persisted user domain model. */
+
 @Entity
 @Table(name = "users")
 @Audited

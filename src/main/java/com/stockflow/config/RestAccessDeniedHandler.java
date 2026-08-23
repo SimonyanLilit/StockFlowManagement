@@ -30,11 +30,6 @@ public class RestAccessDeniedHandler implements AccessDeniedHandler {
 
     /**
      * Writes the JSON response used when an authenticated request is forbidden.
-     *
-     * @param request   validated request payload
-     * @param response  response used by the operation
-     * @param exception exception used by the operation
-     * @throws IOException if the operation cannot be completed
      */
     @Override
     public void handle(

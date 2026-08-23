@@ -7,8 +7,6 @@ import java.math.BigDecimal;
 import java.time.*;
 import java.util.*;
 import org.hibernate.envers.Audited;
-
-/** Represents the persisted purchase order domain model. */
 @Entity
 @Table(name = "purchase_orders")
 @Audited
@@ -63,7 +61,7 @@ public class PurchaseOrder {
       mappedBy = "purchaseOrder",
       cascade = CascadeType.ALL,
       orphanRemoval = true,
-      fetch = FetchType.EAGER)
+      fetch = FetchType.LAZY)
   private List<PurchaseOrderItem> items = new ArrayList<>();
 
   protected PurchaseOrder() {}
@@ -99,8 +97,6 @@ public class PurchaseOrder {
             .map(PurchaseOrderItem::getLineTotal)
             .reduce(BigDecimal.ZERO, BigDecimal::add);
   }
-
-  /** Updates draft after validation. */
   public void updateDraft(
       Supplier supplier,
       Warehouse warehouse,
@@ -134,16 +130,12 @@ public class PurchaseOrder {
       throw new BusinessRuleException("Purchase order can no longer be cancelled");
     status = PurchaseOrderStatus.CANCELLED;
   }
-
-  /** Updates receipt status after validation. */
   public void updateReceiptStatus() {
     status =
         items.stream().allMatch(PurchaseOrderItem::isFullyReceived)
             ? PurchaseOrderStatus.RECEIVED
             : PurchaseOrderStatus.PARTIALLY_RECEIVED;
   }
-
-  /** Performs the can receive operation. */
   public boolean canReceive() {
     return status == PurchaseOrderStatus.APPROVED
         || status == PurchaseOrderStatus.PARTIALLY_RECEIVED;

@@ -69,19 +69,35 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
                         .map(role -> new SimpleGrantedAuthority("ROLE_" + role)).toList();
                 accessor.setUser(new UsernamePasswordAuthenticationToken(jwt.getSubject(), jwt, authorities));
             }
-            if (accessor.getCommand() == StompCommand.SUBSCRIBE) authorize(accessor);
+            if (accessor.getCommand() == StompCommand.SUBSCRIBE) authorizeSubscription(accessor);
+            if (accessor.getCommand() == StompCommand.SEND) authorizeSend(accessor);
             return message;
         }
 
-        private void authorize(StompHeaderAccessor accessor) {
-            Authentication user = (Authentication) accessor.getUser();
-            if (user == null || !user.isAuthenticated()) throw new IllegalArgumentException("Authentication required");
+        private void authorizeSubscription(StompHeaderAccessor accessor) {
+            Authentication user = requireAuthenticated(accessor);
             String destination = accessor.getDestination();
             if (destination == null) throw new IllegalArgumentException("Destination required");
             if (destination.equals("/topic/low-stock") && !hasAny(user, "ROLE_ADMIN", "ROLE_MANAGER"))
                 throw new IllegalArgumentException("Not authorized for low-stock events");
             if (!destination.startsWith("/topic/") && !destination.equals("/user/queue/notifications"))
                 throw new IllegalArgumentException("Subscription destination is not allowed");
+        }
+
+        private void authorizeSend(StompHeaderAccessor accessor) {
+            requireAuthenticated(accessor);
+            String destination = accessor.getDestination();
+            if (destination == null || !destination.startsWith("/app/")) {
+                throw new IllegalArgumentException("Client messages may only target application destinations");
+            }
+        }
+
+        private Authentication requireAuthenticated(StompHeaderAccessor accessor) {
+            Authentication user = (Authentication) accessor.getUser();
+            if (user == null || !user.isAuthenticated()) {
+                throw new IllegalArgumentException("Authentication required");
+            }
+            return user;
         }
 
         private boolean hasAny(Authentication user, String... roles) {

@@ -14,9 +14,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * Exposes HTTP endpoints for sales operations.
- */
+
 @RestController
 @RequestMapping("/api/v1/sales")
 @Tag(name = "Sales")
@@ -32,12 +30,6 @@ public class SalesController {
 
     /**
      * Returns a filtered, paginated order list.
-     *
-     * @param q      optional text used to filter the results
-     * @param status optional status used to filter the results
-     * @param page   zero-based page index
-     * @param size   maximum number of records requested per page
-     * @return result produced by the operation
      */
     @GetMapping("/orders")
     public Page<SalesOrderResponse> orders(
@@ -50,22 +42,13 @@ public class SalesController {
 
     /**
      * Returns one order by identifier.
-     *
-     * @param id identifier of the requested record
-     * @return result produced by the operation
      */
     @GetMapping("/orders/{id}")
     public SalesOrderResponse order(@PathVariable Long id) {
         return service.order(id);
     }
 
-    /**
-     * Creates order after validation.
-     *
-     * @param r    validated request payload
-     * @param auth authenticated JWT principal
-     * @return result produced by the operation
-     */
+
     @PostMapping("/orders")
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER','SALES_EMPLOYEE')")
@@ -74,13 +57,7 @@ public class SalesController {
         return live(service.createOrder(r, actor(auth)));
     }
 
-    /**
-     * Updates order after validation.
-     *
-     * @param id identifier of the requested record
-     * @param r  validated request payload
-     * @return result produced by the operation
-     */
+
     @PutMapping("/orders/{id}")
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER','SALES_EMPLOYEE')")
     public SalesOrderResponse updateOrder(
@@ -90,9 +67,6 @@ public class SalesController {
 
     /**
      * Submits a draft order for further processing.
-     *
-     * @param id identifier of the requested record
-     * @return result produced by the operation
      */
     @PostMapping("/orders/{id}/submit")
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER','SALES_EMPLOYEE')")
@@ -102,10 +76,6 @@ public class SalesController {
 
     /**
      * Completes a submitted sales order and deducts stock atomically.
-     *
-     * @param id   identifier of the requested record
-     * @param auth authenticated JWT principal
-     * @return result produced by the operation
      */
     @PostMapping("/orders/{id}/complete")
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER','SALES_EMPLOYEE')")

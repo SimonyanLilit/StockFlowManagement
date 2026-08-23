@@ -4,7 +4,7 @@ import com.stockflow.domain.enums.MovementType;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
-/** Carries validated input for stock movement operations. */
+
 public record StockMovementRequest(
     @NotNull Long productId,
     @NotNull Long warehouseId,

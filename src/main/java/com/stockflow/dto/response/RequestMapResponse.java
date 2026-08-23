@@ -12,7 +12,7 @@ public record RequestMapResponse(
     int priority,
     boolean enabled,
     List<String> roles) {
-  /** Maps a request-access rule to its API representation. */
+
   public static RequestMapResponse from(RequestMap map) {
     return new RequestMapResponse(
         map.getId(),

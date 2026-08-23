@@ -13,7 +13,7 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Represents the persisted refresh token domain model. */
+
 @Entity
 @Table(name = "refresh_tokens")
 public class RefreshToken {
@@ -82,7 +82,7 @@ public class RefreshToken {
     return createdAt;
   }
 
-  /** Performs the revoke operation. */
+
   public void revoke(String replacementHash) {
     revokedAt = Instant.now();
     replacedByTokenHash = replacementHash;

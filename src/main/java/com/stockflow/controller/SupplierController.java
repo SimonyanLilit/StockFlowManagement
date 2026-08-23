@@ -14,9 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * Exposes HTTP endpoints for supplier operations.
- */
+
 @RestController
 @RequestMapping("/api/v1/purchasing/suppliers")
 @Tag(name = "Suppliers")
@@ -30,11 +28,6 @@ public class SupplierController {
 
     /**
      * Returns a filtered, paginated supplier list.
-     *
-     * @param q    optional text used to filter the results
-     * @param page zero-based page index
-     * @param size maximum number of records requested per page
-     * @return result produced by the operation
      */
     @GetMapping
     public Page<SupplierResponse> suppliers(
@@ -46,20 +39,13 @@ public class SupplierController {
 
     /**
      * Returns active suppliers for order entry.
-     *
-     * @return result produced by the operation
      */
     @GetMapping("/active")
     public List<SupplierResponse> activeSuppliers() {
         return service.activeSuppliers();
     }
 
-    /**
-     * Creates supplier after validation.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
-     */
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
@@ -67,13 +53,7 @@ public class SupplierController {
         return service.create(request);
     }
 
-    /**
-     * Updates supplier after validation.
-     *
-     * @param id      identifier of the requested record
-     * @param request validated request payload
-     * @return result produced by the operation
-     */
+
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
     public SupplierResponse updateSupplier(

@@ -20,9 +20,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Coordinates password verification business operations and transactional rules.
- */
+
 @Service
 public class PasswordVerificationService {
     private final UserRepository users;
@@ -59,8 +57,6 @@ public class PasswordVerificationService {
 
     /**
      * Issues a verification code for an authenticated password change.
-     *
-     * @param userId user id used by the operation
      */
     @Transactional
     public void requestAuthenticatedChange(Long userId) {
@@ -69,8 +65,6 @@ public class PasswordVerificationService {
 
     /**
      * Issues a recovery code without disclosing account existence.
-     *
-     * @param email email used by the operation
      */
     @Transactional
     public void requestForgotPassword(String email) {
@@ -82,10 +76,6 @@ public class PasswordVerificationService {
 
     /**
      * Validates the code and changes the authenticated user's password.
-     *
-     * @param userId      user id used by the operation
-     * @param code        code used by the operation
-     * @param newPassword new password used by the operation
      */
     @Transactional(noRollbackFor = IllegalArgumentException.class)
     public void confirmAuthenticatedChange(Long userId, String code, String newPassword) {
@@ -95,10 +85,6 @@ public class PasswordVerificationService {
 
     /**
      * Validates the recovery code and resets the account password.
-     *
-     * @param email       email used by the operation
-     * @param code        code used by the operation
-     * @param newPassword new password used by the operation
      */
     @Transactional(noRollbackFor = IllegalArgumentException.class)
     public void confirmForgotPassword(String email, String code, String newPassword) {

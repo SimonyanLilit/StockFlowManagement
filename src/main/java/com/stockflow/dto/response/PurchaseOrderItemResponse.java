@@ -14,7 +14,7 @@ public record PurchaseOrderItemResponse(
     BigDecimal remainingQuantity,
     BigDecimal unitCost,
     BigDecimal lineTotal) {
-  /** Maps a purchase-order line to its API representation. */
+
   public static PurchaseOrderItemResponse from(PurchaseOrderItem i) {
     return new PurchaseOrderItemResponse(
         i.getId(),

@@ -1,6 +1,6 @@
 package com.stockflow.domain.enums;
 
-/** Defines the supported role name values. */
+
 public enum RoleName {
   ADMIN,
   MANAGER,

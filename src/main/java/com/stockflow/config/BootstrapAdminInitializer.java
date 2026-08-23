@@ -51,8 +51,6 @@ public class BootstrapAdminInitializer implements ApplicationRunner {
 
     /**
      * Creates the configured bootstrap administrator when it does not already exist.
-     *
-     * @param args command-line arguments supplied to the application
      */
     @Override
     @Transactional

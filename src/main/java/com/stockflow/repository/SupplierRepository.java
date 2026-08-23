@@ -6,7 +6,7 @@ import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
-/** Provides persistence operations for supplier data. */
+
 public interface SupplierRepository extends JpaRepository<Supplier, Long> {
   boolean existsByCompanyNameIgnoreCase(String name);
 

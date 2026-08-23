@@ -6,7 +6,7 @@ import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
-/** Provides persistence operations for customer data. */
+
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
   @Query(
       "select c from Customer c where :query='' or lower(c.companyName) like"

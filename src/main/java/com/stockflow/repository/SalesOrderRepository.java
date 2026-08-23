@@ -8,7 +8,7 @@ import org.springframework.data.domain.*;
 import org.springframework.data.jpa.repository.*;
 import org.springframework.data.repository.query.Param;
 
-/** Provides persistence operations for sales order data. */
+
 public interface SalesOrderRepository extends JpaRepository<SalesOrder, Long> {
   @Query(value = "select nextval('sales_order_number_seq')", nativeQuery = true)
   Long nextOrderNumber();

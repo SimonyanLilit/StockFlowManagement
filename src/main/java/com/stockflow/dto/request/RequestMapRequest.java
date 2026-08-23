@@ -4,7 +4,7 @@ import com.stockflow.domain.enums.RoleName;
 import jakarta.validation.constraints.*;
 import java.util.Set;
 
-/** Carries validated input for request map operations. */
+
 public record RequestMapRequest(
     @NotBlank @Size(max = 120) String name,
     @NotBlank @Size(max = 255) @Pattern(regexp = "/api/.*", message = "must start with /api/")

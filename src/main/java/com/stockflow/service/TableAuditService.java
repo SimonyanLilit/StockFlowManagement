@@ -13,9 +13,7 @@ import org.hibernate.envers.query.AuditEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Coordinates table audit business operations and transactional rules.
- */
+
 @Service
 public class TableAuditService {
     private final EntityManager entityManager;
@@ -26,9 +24,6 @@ public class TableAuditService {
 
     /**
      * Returns recent audited user revisions.
-     *
-     * @param limit maximum number of records to return
-     * @return result produced by the operation
      */
     @Transactional(readOnly = true)
     public List<UserRevisionResponse> userRevisions(int limit) {

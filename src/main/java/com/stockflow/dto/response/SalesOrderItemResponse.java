@@ -12,7 +12,7 @@ public record SalesOrderItemResponse(
     BigDecimal quantity,
     BigDecimal unitPrice,
     BigDecimal lineTotal) {
-  /** Maps a sales-order line to its API representation. */
+
   public static SalesOrderItemResponse from(SalesOrderItem i) {
     return new SalesOrderItemResponse(
         i.getId(),

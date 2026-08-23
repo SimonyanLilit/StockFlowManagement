@@ -24,11 +24,7 @@ public class CategoryService {
         this.categories = categories;
     }
 
-    /**
-     * Returns the available product categories.
-     *
-     * @return result produced by the operation
-     */
+
     @Transactional(readOnly = true)
     public List<LookupResponse> categories() {
         return categories.findAllByOrderByNameAsc().stream()
@@ -41,9 +37,6 @@ public class CategoryService {
 
     /**
      * Creates a category after enforcing name uniqueness.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
      */
     @Transactional
     public LookupResponse create(CategoryRequest request) {

@@ -35,8 +35,6 @@ public class NotificationService {
     /**
      * Returns a bounded list of recent notifications belonging to one user.
      *
-     * @param userId identifier of the notification owner
-     * @param limit  maximum number of notifications to return
      * @return notifications ordered from newest to oldest
      */
     @Transactional(readOnly = true)
@@ -48,7 +46,6 @@ public class NotificationService {
     /**
      * Counts unread notifications belonging to one user.
      *
-     * @param userId identifier of the notification owner
      * @return number of unread notifications
      */
     @Transactional(readOnly = true)
@@ -59,8 +56,6 @@ public class NotificationService {
     /**
      * Marks a user-owned notification as read.
      *
-     * @param userId identifier of the notification owner
-     * @param id     identifier of the notification to update
      * @return updated notification
      */
     @Transactional
@@ -73,11 +68,6 @@ public class NotificationService {
 
     /**
      * Persists and delivers a notification to every enabled user with a matching role.
-     *
-     * @param roles   roles whose enabled users should receive the notification
-     * @param title   short notification title
-     * @param message notification detail text
-     * @param type    stable notification type
      */
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void notifyRoles(Collection<RoleName> roles, String title, String message, String type) {

@@ -13,9 +13,7 @@ import org.springframework.context.MessageSource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.stereotype.Service;
 
-/**
- * Coordinates message bundle business operations and transactional rules.
- */
+
 @Service
 public class MessageBundleService {
     private final MessageSource messages;
@@ -43,9 +41,6 @@ public class MessageBundleService {
 
     /**
      * Builds the localized interface message bundle.
-     *
-     * @param locale locale used to resolve translated messages
-     * @return result produced by the operation
      */
     public Map<String, String> interfaceMessages(Locale locale) {
         Map<String, String> result = new LinkedHashMap<>();
@@ -58,10 +53,6 @@ public class MessageBundleService {
 
     /**
      * Translates a known English application message for the requested locale.
-     *
-     * @param english english used by the operation
-     * @param locale  locale used to resolve translated messages
-     * @return result produced by the operation
      */
     public String translate(String english, Locale locale) {
         String key = keysByEnglishMessage.get(english);

@@ -10,9 +10,7 @@ import java.util.List;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-/**
- * Exposes HTTP endpoints for audit operations.
- */
+
 @RestController
 @RequestMapping("/api/v1/audit")
 @Tag(name = "Audit")
@@ -26,9 +24,6 @@ public class AuditController {
 
     /**
      * Returns recent audited revisions.
-     *
-     * @param limit maximum number of records to return
-     * @return result produced by the operation
      */
     @GetMapping
     @PreAuthorize("hasRole('ADMIN')")

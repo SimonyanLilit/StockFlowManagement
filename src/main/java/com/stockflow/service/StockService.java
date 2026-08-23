@@ -44,15 +44,6 @@ public class StockService implements StockOperations {
 
     /**
      * Applies one validated stock adjustment and returns its resulting quantities.
-     *
-     * @param product   product used by the operation
-     * @param warehouse warehouse used by the operation
-     * @param type      optional movement type used to filter the results
-     * @param quantity  quantity used by the operation
-     * @param reference reference used by the operation
-     * @param notes     notes used by the operation
-     * @param actor     identifier of the user performing the operation
-     * @return result produced by the operation
      */
     @Override
     @Transactional
@@ -80,13 +71,6 @@ public class StockService implements StockOperations {
 
     /**
      * Receives stock and records the corresponding inventory movement.
-     *
-     * @param product   product used by the operation
-     * @param warehouse warehouse used by the operation
-     * @param quantity  quantity used by the operation
-     * @param reference reference used by the operation
-     * @param notes     notes used by the operation
-     * @param actor     identifier of the user performing the operation
      */
     @Override
     @Transactional
@@ -119,12 +103,6 @@ public class StockService implements StockOperations {
 
     /**
      * Atomically validates and issues every requested product quantity.
-     *
-     * @param requests  requests used by the operation
-     * @param warehouse warehouse used by the operation
-     * @param reference reference used by the operation
-     * @param notes     notes used by the operation
-     * @param actor     identifier of the user performing the operation
      */
     @Override
     @Transactional
@@ -170,13 +148,6 @@ public class StockService implements StockOperations {
 
     /**
      * Atomically transfers every requested product between two warehouses.
-     *
-     * @param requests    requests used by the operation
-     * @param source      source used by the operation
-     * @param destination destination used by the operation
-     * @param reference   reference used by the operation
-     * @param notes       notes used by the operation
-     * @param actor       identifier of the user performing the operation
      */
     @Override
     @Transactional

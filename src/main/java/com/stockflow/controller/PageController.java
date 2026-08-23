@@ -6,9 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-/**
- * Exposes HTTP endpoints for page operations.
- */
+
 @Controller
 @Hidden
 public class PageController {
@@ -23,12 +21,7 @@ public class PageController {
         return "pages/login";
     }
 
-    /**
-     * Returns the authenticated workspace view name.
-     *
-     * @param model model used by the operation
-     * @return result produced by the operation
-     */
+
     @GetMapping("/app.html")
     public String workspace(Model model) {
         model.addAttribute("currency", currency);

@@ -22,9 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * Exposes HTTP endpoints for auth operations.
- */
+
 @RestController
 @RequestMapping("/api/v1/auth")
 @Tag(name = "Authentication")
@@ -41,9 +39,6 @@ public class AuthController {
 
     /**
      * Authenticates credentials and returns a new token pair.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
      */
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest request) {
@@ -52,9 +47,6 @@ public class AuthController {
 
     /**
      * Rotates a valid refresh token and returns a new token pair.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
      */
     @PostMapping("/refresh")
     public AuthResponse refresh(@Valid @RequestBody RefreshRequest request) {
@@ -63,8 +55,6 @@ public class AuthController {
 
     /**
      * Revokes the supplied refresh token.
-     *
-     * @param request validated request payload
      */
     @PostMapping("/logout")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -74,9 +64,6 @@ public class AuthController {
 
     /**
      * Changes the authenticated user's password and revokes active sessions.
-     *
-     * @param authentication authentication used by the operation
-     * @param request        validated request payload
      */
     @PostMapping("/change-password")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -88,8 +75,6 @@ public class AuthController {
 
     /**
      * Sends a verification code for an authenticated password change.
-     *
-     * @param authentication authentication used by the operation
      */
     @PostMapping("/password-change/code")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -100,9 +85,6 @@ public class AuthController {
 
     /**
      * Verifies the code and completes an authenticated password change.
-     *
-     * @param authentication authentication used by the operation
-     * @param request        validated request payload
      */
     @PostMapping("/password-change/confirm")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -115,8 +97,6 @@ public class AuthController {
 
     /**
      * Starts password recovery without revealing whether the account exists.
-     *
-     * @param request validated request payload
      */
     @PostMapping("/forgot-password")
     @ResponseStatus(HttpStatus.ACCEPTED)
@@ -126,8 +106,6 @@ public class AuthController {
 
     /**
      * Validates the recovery code and resets the account password.
-     *
-     * @param request validated request payload
      */
     @PostMapping("/forgot-password/confirm")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -136,12 +114,7 @@ public class AuthController {
                 request.email(), request.code(), request.newPassword());
     }
 
-    /**
-     * Returns the authenticated user's current profile.
-     *
-     * @param authentication authentication used by the operation
-     * @return result produced by the operation
-     */
+
     @GetMapping("/me")
     public UserResponse me(JwtAuthenticationToken authentication) {
         return authService.me(Long.parseLong(authentication.getName()));

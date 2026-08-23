@@ -26,9 +26,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Coordinates user administration business operations and transactional rules.
- */
+
 @Service
 public class UserAdministrationService {
     private final UserRepository users;
@@ -47,14 +45,7 @@ public class UserAdministrationService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    /**
-     * Returns the requested records.
-     *
-     * @param query optional text used to filter the results
-     * @param page  zero-based page index
-     * @param size  maximum number of records requested per page
-     * @return result produced by the operation
-     */
+
     @Transactional(readOnly = true)
     public Page<UserResponse> list(String query, int page, int size) {
         if (page < 0 || size < 1 || size > 100)
@@ -66,12 +57,7 @@ public class UserAdministrationService {
                 .map(UserResponse::from);
     }
 
-    /**
-     * Creates a new record after validation.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
-     */
+
     @Transactional
     public UserResponse create(AdminCreateUserRequest request) {
         String email = normalizeEmail(request.email());
@@ -88,14 +74,7 @@ public class UserAdministrationService {
         return UserResponse.from(users.save(user));
     }
 
-    /**
-     * Updates the identified record after validation.
-     *
-     * @param id      identifier of the requested record
-     * @param actorId actor id used by the operation
-     * @param request validated request payload
-     * @return result produced by the operation
-     */
+
     @Transactional
     public UserResponse update(Long id, Long actorId, AdminUpdateUserRequest request) {
         User user = requireUser(id);
@@ -131,9 +110,6 @@ public class UserAdministrationService {
 
     /**
      * Resets the user's password and revokes active sessions.
-     *
-     * @param id       identifier of the requested record
-     * @param password password used by the operation
      */
     @Transactional
     public void resetPassword(Long id, String password) {
@@ -142,11 +118,7 @@ public class UserAdministrationService {
         refreshTokens.revokeAllForUser(id, Instant.now());
     }
 
-    /**
-     * Returns the supported application roles.
-     *
-     * @return result produced by the operation
-     */
+
     public RoleName[] roleNames() {
         return RoleName.values();
     }

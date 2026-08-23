@@ -19,7 +19,7 @@ public record ProductResponse(
     boolean lowStock,
     boolean active,
     Instant updatedAt) {
-  /** Maps a product and its aggregate stock quantity to an API representation. */
+
   public static ProductResponse from(Product p, BigDecimal quantity) {
     return new ProductResponse(
         p.getId(),

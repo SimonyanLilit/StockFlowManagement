@@ -14,9 +14,7 @@ import java.util.List;
 
 import com.stockflow.domain.enums.RoleName;
 
-/**
- * Provides persistence operations for user data.
- */
+
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmailIgnoreCase(String email);
 

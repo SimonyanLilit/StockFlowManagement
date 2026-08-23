@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.Instant;
 import org.hibernate.envers.Audited;
 
-/** Represents the persisted category domain model. */
+
 @Entity
 @Table(name = "categories")
 @Audited
@@ -54,7 +54,7 @@ public class Category {
     return description;
   }
 
-  /** Updates the identified record after validation. */
+
   public void update(String name, String description) {
     this.name = name;
     this.description = description;

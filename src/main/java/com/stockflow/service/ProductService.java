@@ -13,6 +13,8 @@ import com.stockflow.repository.StockLevelRepository;
 
 import java.math.BigDecimal;
 import java.util.Locale;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -39,11 +41,6 @@ public class ProductService {
 
     /**
      * Returns a filtered, paginated product list.
-     *
-     * @param query optional text used to filter the results
-     * @param page  zero-based page index
-     * @param size  maximum number of records requested per page
-     * @return result produced by the operation
      */
     @Transactional(readOnly = true)
     public Page<ProductResponse> products(String query, int page, int size) {
@@ -53,15 +50,23 @@ public class ProductService {
                 query == null || query.isBlank()
                         ? products.findAll(pageable)
                         : products.search(query.trim(), pageable);
+        Map<Long, BigDecimal> totals =
+                result.isEmpty()
+                        ? Map.of()
+                        : levels.totalsForProducts(
+                                        result.getContent().stream().map(Product::getId).toList())
+                                .stream()
+                                .collect(
+                                        Collectors.toMap(
+                                                row -> (Long) row[0], row -> (BigDecimal) row[1]));
         return result.map(
-                product -> ProductResponse.from(product, levels.totalForProduct(product.getId())));
+                product ->
+                        ProductResponse.from(
+                                product, totals.getOrDefault(product.getId(), BigDecimal.ZERO)));
     }
 
     /**
      * Creates a product after enforcing SKU uniqueness.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
      */
     @Transactional
     public ProductResponse create(ProductRequest request) {
@@ -84,10 +89,6 @@ public class ProductService {
 
     /**
      * Updates a product after enforcing SKU uniqueness.
-     *
-     * @param id      identifier of the requested record
-     * @param request validated request payload
-     * @return result produced by the operation
      */
     @Transactional
     public ProductResponse update(Long id, ProductRequest request) {

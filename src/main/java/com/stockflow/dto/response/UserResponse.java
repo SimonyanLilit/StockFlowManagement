@@ -14,7 +14,7 @@ public record UserResponse(
     boolean enabled,
     Instant createdAt,
     Instant updatedAt) {
-  /** Maps a user and assigned roles to its API representation. */
+
   public static UserResponse from(User user) {
     return new UserResponse(
         user.getId(),

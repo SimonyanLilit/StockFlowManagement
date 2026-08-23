@@ -29,11 +29,6 @@ public class SupplierService {
 
     /**
      * Returns a filtered, paginated supplier list.
-     *
-     * @param query optional text used to filter the results
-     * @param page  zero-based page index
-     * @param size  maximum number of records requested per page
-     * @return result produced by the operation
      */
     @Transactional(readOnly = true)
     public Page<SupplierResponse> suppliers(String query, int page, int size) {
@@ -47,8 +42,6 @@ public class SupplierService {
 
     /**
      * Returns active suppliers for order entry.
-     *
-     * @return result produced by the operation
      */
     @Transactional(readOnly = true)
     public List<SupplierResponse> activeSuppliers() {
@@ -59,9 +52,6 @@ public class SupplierService {
 
     /**
      * Creates a supplier after enforcing company-name uniqueness.
-     *
-     * @param request validated request payload
-     * @return result produced by the operation
      */
     @Transactional
     public SupplierResponse create(SupplierRequest request) {
@@ -81,10 +71,6 @@ public class SupplierService {
 
     /**
      * Updates a supplier after enforcing company-name uniqueness.
-     *
-     * @param id      identifier of the requested record
-     * @param request validated request payload
-     * @return result produced by the operation
      */
     @Transactional
     public SupplierResponse update(Long id, SupplierRequest request) {

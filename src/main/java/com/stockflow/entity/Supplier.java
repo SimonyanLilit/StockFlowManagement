@@ -4,7 +4,7 @@ import jakarta.persistence.*;
 import java.time.Instant;
 import org.hibernate.envers.Audited;
 
-/** Represents the persisted supplier domain model. */
+
 @Entity
 @Table(name = "suppliers")
 @Audited
@@ -44,7 +44,7 @@ public class Supplier {
     update(companyName, contactName, email, phone, address, true);
   }
 
-  /** Updates the identified record after validation. */
+
   public void update(
       String companyName,
       String contactName,

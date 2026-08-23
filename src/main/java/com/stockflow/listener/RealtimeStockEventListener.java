@@ -33,8 +33,6 @@ public class RealtimeStockEventListener {
 
     /**
      * Broadcasts committed stock changes and creates durable low-stock notifications when needed.
-     *
-     * @param event committed stock-change event
      */
     @TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
     public void onStockChanged(StockChangedEvent event) {

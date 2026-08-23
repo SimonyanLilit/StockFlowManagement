@@ -5,7 +5,7 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import org.hibernate.envers.Audited;
 
-/** Represents the persisted purchase order item domain model. */
+
 @Entity
 @Table(name = "purchase_order_items")
 @Audited
@@ -58,7 +58,7 @@ public class PurchaseOrderItem {
     return receivedQuantity.compareTo(quantity) == 0;
   }
 
-  /** Performs the remaining operation. */
+
   public BigDecimal remaining() {
     return quantity.subtract(receivedQuantity);
   }
